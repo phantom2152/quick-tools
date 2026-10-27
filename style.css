@@ -7,7 +7,7 @@
 body {
   font-family:
     -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  background-color: #c8cdd3;
+  background-color: #aeb4bc;
   padding: 2rem;
   max-width: 800px;
   margin: 0 auto;
@@ -36,7 +36,7 @@ a:hover {
 }
 
 .container {
-  background: #d8dde3;
+  background: #c0c6ce;
   padding: 2rem;
   border-radius: 8px;
   box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
