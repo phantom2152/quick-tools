@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>OCR Text Extractor</title>
+    <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <style>
+      body {
+        max-width: none;
+        padding: 1rem;
+      }
+      .container {
+        max-width: 100%;
+      }
+      #result {
+        white-space: pre-wrap;
+        background: #f5f5f5;
+        padding: 1rem;
+        border-radius: 4px;
+        margin-top: 1rem;
+        min-height: 100px;
+      }
+      #imagePreview {
+        max-width: 100%;
+        margin-top: 1rem;
+        border-radius: 4px;
+      }
+      #progressContainer {
+        display: none;
+        margin-top: 1rem;
+      }
+      .progress-bar {
+        width: 100%;
+        height: 20px;
+        background: #e0e0e0;
+        border-radius: 4px;
+        overflow: hidden;
+      }
+      .progress-fill {
+        height: 100%;
+        background: #0066cc;
+        width: 0%;
+        transition: width 0.3s;
+      }
+      #resultContainer {
+        display: none;
+        margin-top: 1rem;
+      }
+      #previewContainer {
+        display: none;
+        margin-top: 1rem;
+        position: relative;
+      }
+      #removeBtn {
+        position: absolute;
+        top: 0;
+        right: 0;
+        background: #dc3545;
+        color: white;
+        border: none;
+        padding: 0.5rem 1rem;
+        cursor: pointer;
+        border-radius: 4px;
+        z-index: 10;
+      }
+      #removeBtn:hover {
+        background: #c82333;
+      }
+      .hidden {
+        display: none;
+      }
+      #initStatus {
+        color: #666;
+        font-style: italic;
+        margin-bottom: 1rem;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h1>OCR Text Extractor</h1>
+      <p><a href="index.html">← Back to Home</a></p>
+      <p id="initStatus">Loading OCR engine...</p>
+      <div class="upload-area" id="uploadArea">
+        <p>Click to upload or drag & drop an image</p>
+        <p style="font-size: 0.9rem; color: #666">
+          Paste from clipboard (Ctrl/Cmd+V)
+        </p>
+        <button onclick="document.getElementById('uploader').click()">
+          Choose File
+        </button>
+        <input type="file" id="uploader" accept="image/*" />
+      </div>
+      <div id="mainContent" style="display: none; flex: 1; gap: 1rem">
+        <div id="left" style="flex: 1">
+          <div id="resultContainer" style="display: none">
+            <h3>Extracted Text</h3>
+            <button id="copyBtn">Copy Text</button>
+            <div id="result"></div>
+          </div>
+        </div>
+        <div
+          id="right"
+          style="flex: 1; display: flex; flex-direction: column; gap: 1rem"
+        >
+          <div id="previewContainer" style="display: none; position: relative">
+            <button id="removeBtn">✕ Remove</button>
+            <img id="imagePreview" alt="Preview" />
+          </div>
+          <div id="progressContainer" style="display: none">
+            <p id="statusText">Processing...</p>
+            <div class="progress-bar">
+              <div class="progress-fill" id="progressFill"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <script>
+      const uploader = document.getElementById("uploader");
+      const uploadArea = document.getElementById("uploadArea");
+      const mainContent = document.getElementById("mainContent");
+      const previewContainer = document.getElementById("previewContainer");
+      const imagePreview = document.getElementById("imagePreview");
+      const removeBtn = document.getElementById("removeBtn");
+      const progressContainer = document.getElementById("progressContainer");
+      const progressFill = document.getElementById("progressFill");
+      const statusText = document.getElementById("statusText");
+      const resultContainer = document.getElementById("resultContainer");
+      const result = document.getElementById("result");
+      const copyBtn = document.getElementById("copyBtn");
+      const initStatus = document.getElementById("initStatus");
+      let worker;
+      async function initWorker() {
+        worker = await Tesseract.createWorker(["eng"], 1, {
+          logger(m) {
+            if (typeof m.progress === "number") {
+              const percent = Math.round(m.progress * 100);
+              progressFill.style.width = percent + "%";
+              statusText.textContent = m.status || "Processing...";
+            }
+          },
+        });
+        initStatus.textContent = "OCR engine ready!";
+        initStatus.style.color = "#28a745";
+      }
+      initWorker();
+      async function handleFile(file) {
+        if (!file || !file.type.startsWith("image/")) return;
+        const reader = new FileReader();
+        reader.onload = (e) => {
+          imagePreview.src = e.target.result;
+          uploadArea.style.display = "none";
+          mainContent.style.display = "flex";
+          previewContainer.style.display = "block";
+          processImage(file);
+        };
+        reader.readAsDataURL(file);
+      }
+      async function processImage(file) {
+        progressContainer.style.display = "block";
+        resultContainer.style.display = "none";
+        progressFill.style.width = "0%";
+        try {
+          const ret = await worker.recognize(file);
+          result.textContent = ret.data.text || "No text detected.";
+        } catch (error) {
+          result.textContent = "Error: " + error.message;
+        }
+        progressContainer.style.display = "none";
+        resultContainer.style.display = "block";
+      }
+      uploader.addEventListener("change", (e) => {
+        handleFile(e.target.files[0]);
+      });
+      uploadArea.addEventListener("dragover", (e) => {
+        e.preventDefault();
+        uploadArea.classList.add("drag-over");
+      });
+      uploadArea.addEventListener("dragleave", () => {
+        uploadArea.classList.remove("drag-over");
+      });
+      uploadArea.addEventListener("drop", (e) => {
+        e.preventDefault();
+        uploadArea.classList.remove("drag-over");
+        handleFile(e.dataTransfer.files[0]);
+      });
+      document.addEventListener("paste", (e) => {
+        const items = e.clipboardData.items;
+        for (let item of items) {
+          if (item.type.startsWith("image/")) {
+            handleFile(item.getAsFile());
+            break;
+          }
+        }
+      });
+      removeBtn.addEventListener("click", () => {
+        mainContent.style.display = "none";
+        uploadArea.style.display = "block";
+        uploader.value = "";
+        imagePreview.src = "";
+      });
+      copyBtn.addEventListener("click", async () => {
+        try {
+          await navigator.clipboard.writeText(result.textContent);
+          copyBtn.textContent = "Copied!";
+          setTimeout(() => {
+            copyBtn.textContent = "Copy Text";
+          }, 2000);
+        } catch (err) {
+          console.error("Failed to copy:", err);
+        }
+      });
+    </script>
+  </body>
+</html>

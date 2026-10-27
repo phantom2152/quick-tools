@@ -1,0 +1,637 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>QR Code Tools</title>
+    <script src="https://unpkg.com/qr-code-styling@1.5.0/lib/qr-code-styling.js"></script>
+    <script src="https://unpkg.com/@zxing/library@0.21.3"></script>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <style>
+      body {
+        max-width: none;
+      }
+      .container {
+        max-width: 1400px;
+        margin: 0 auto;
+      }
+      .hidden {
+        display: none !important;
+      }
+
+      /* tabs */
+      #tabs {
+        display: flex;
+        gap: 0.5rem;
+        margin: 1rem 0 0.5rem;
+      }
+      #tabs button {
+        background: #f1f3f5;
+        color: #222;
+      }
+      #tabs button:hover {
+        background: #e2e6ea;
+      }
+      #tabs button.active {
+        background: #0066cc;
+        color: #fff;
+      }
+      .pane {
+        display: none;
+      }
+      .pane.active {
+        display: block;
+      }
+
+      /* generator */
+      .main-layout {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 3rem;
+        margin-top: 1.5rem;
+      }
+      #qrMount {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 300px;
+      }
+      #qrPlaceholder {
+        padding: 3rem;
+        border: 2px dashed #ccc;
+        border-radius: 8px;
+        text-align: center;
+        color: #666;
+        font-size: 1.1rem;
+      }
+      .form-group {
+        margin-bottom: 1rem;
+      }
+      label {
+        display: block;
+        margin-bottom: 0.5rem;
+        font-weight: 500;
+      }
+      textarea {
+        width: 100%;
+        padding: 0.5rem;
+        border: 1px solid #ccc;
+        border-radius: 4px;
+        font-family: inherit;
+        min-height: 120px;
+        resize: vertical;
+      }
+      input[type="text"],
+      select {
+        width: 100%;
+        padding: 0.5rem;
+        border: 1px solid #ccc;
+        border-radius: 4px;
+      }
+      .style-row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 1rem;
+      }
+      .accordion {
+        margin-top: 1.5rem;
+        border: 1px solid #ddd;
+        border-radius: 4px;
+      }
+      .accordion-header {
+        padding: 1rem;
+        background: #f8f9fa;
+        cursor: pointer;
+        font-weight: 500;
+      }
+      .accordion-header:hover {
+        background: #e9ecef;
+      }
+      .accordion-content {
+        padding: 1rem;
+        display: none;
+      }
+      .accordion-content.show {
+        display: block;
+      }
+      .color-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 1rem;
+      }
+      input[type="color"] {
+        width: 100%;
+        height: 40px;
+        border: 1px solid #ccc;
+        border-radius: 4px;
+        cursor: pointer;
+      }
+      #logoPreview {
+        max-width: 80px;
+        margin-top: 0.5rem;
+        border-radius: 4px;
+      }
+
+      /* reader */
+      #rdMain {
+        display: none;
+      }
+      #rdMain.show {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 2rem;
+        margin-top: 2rem;
+      }
+      #rdResult {
+        white-space: pre-wrap;
+        background: #f5f5f5;
+        padding: 1rem;
+        border-radius: 4px;
+        margin-top: 1rem;
+        word-break: break-all;
+      }
+      .image-wrapper {
+        position: relative;
+        display: inline-block;
+        max-width: 100%;
+      }
+      #rdPreview {
+        max-width: 400px;
+        max-height: 400px;
+        display: block;
+        border-radius: 4px;
+      }
+      #rdRemove {
+        position: absolute;
+        top: -10px;
+        right: -10px;
+        background: #dc3545;
+        z-index: 10;
+      }
+      #rdRemove:hover {
+        background: #c82333;
+      }
+      #rdStatus {
+        color: #666;
+        font-style: italic;
+      }
+      .link-btn {
+        margin-left: 0.5rem;
+        padding: 0.4rem 0.8rem;
+        font-size: 0.9rem;
+      }
+
+      @media (max-width: 968px) {
+        .main-layout {
+          grid-template-columns: 1fr;
+        }
+      }
+      @media (max-width: 768px) {
+        #rdMain.show {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h1>QR Code Tools</h1>
+      <p><a href="index.html">← Back to Home</a></p>
+
+      <div id="tabs">
+        <button data-tab="generate">Generate</button>
+        <button data-tab="read">Read</button>
+      </div>
+
+      <!-- ================= GENERATE ================= -->
+      <section class="pane" id="pane-generate">
+        <div class="main-layout">
+          <!-- Left: Input & Essential Options -->
+          <div>
+            <div class="form-group">
+              <label for="textInput">Text or URL:</label>
+              <textarea
+                id="textInput"
+                placeholder="Enter text or URL..."
+              ></textarea>
+              <p
+                id="qrError"
+                class="hidden"
+                style="color: #dc3545; margin-top: 0.5rem"
+              ></p>
+            </div>
+
+            <div class="style-row">
+              <div class="form-group">
+                <label for="dotsStyle">Dots Style:</label>
+                <select id="dotsStyle">
+                  <option value="square">Square</option>
+                  <option value="rounded">Rounded</option>
+                  <option value="dots">Dots</option>
+                  <option value="classy">Classy</option>
+                  <option value="classy-rounded">Classy Rounded</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="cornerSquareStyle">Corner Style:</label>
+                <select id="cornerSquareStyle">
+                  <option value="square">Square</option>
+                  <option value="extra-rounded">Extra Rounded</option>
+                  <option value="dot">Dot</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="fileName">File Name:</label>
+              <input type="text" id="fileName" placeholder="qr-code" />
+            </div>
+
+            <button id="downloadBtn" disabled>Download QR Code</button>
+
+            <!-- Advanced Options Accordion -->
+            <div class="accordion">
+              <div class="accordion-header" id="advancedHeader">
+                Advanced Options ▼
+              </div>
+              <div class="accordion-content" id="advancedContent">
+                <h4 style="margin-bottom: 1rem">Colors</h4>
+                <div class="color-grid">
+                  <div class="form-group">
+                    <label for="bgColor">Background:</label>
+                    <input type="color" id="bgColor" value="#ffffff" />
+                  </div>
+                  <div class="form-group">
+                    <label for="dotsColor">Dots:</label>
+                    <input type="color" id="dotsColor" value="#000000" />
+                  </div>
+                  <div class="form-group">
+                    <label for="cornerSquareColor">Corner Square:</label>
+                    <input
+                      type="color"
+                      id="cornerSquareColor"
+                      value="#000000"
+                    />
+                  </div>
+                  <div class="form-group">
+                    <label for="cornerDotColor">Corner Dot:</label>
+                    <input type="color" id="cornerDotColor" value="#000000" />
+                  </div>
+                </div>
+
+                <h4 style="margin: 1.5rem 0 1rem">Logo (Optional)</h4>
+                <div class="form-group">
+                  <input
+                    type="file"
+                    id="logoInput"
+                    accept="image/*"
+                    style="display: block"
+                  />
+                  <img id="logoPreview" class="hidden" alt="Logo" />
+                  <button
+                    id="clearLogo"
+                    class="hidden"
+                    style="
+                      margin-top: 0.5rem;
+                      background: #dc3545;
+                      padding: 0.3rem 0.6rem;
+                      font-size: 0.9rem;
+                    "
+                  >
+                    Clear
+                  </button>
+                </div>
+
+                <h4 style="margin: 1.5rem 0 1rem">Download Format</h4>
+                <div class="form-group">
+                  <select id="fileFormat">
+                    <option value="png">PNG</option>
+                    <option value="svg">SVG</option>
+                    <option value="jpeg">JPEG</option>
+                    <option value="webp">WebP</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: QR Preview -->
+          <div>
+            <div id="qrPlaceholder">QR code will appear here</div>
+            <div id="qrMount"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= READ ================= -->
+      <section class="pane" id="pane-read">
+        <div class="upload-area" id="rdUpload" style="margin-top: 1.5rem">
+          <p>Click to upload or drag &amp; drop a QR code image</p>
+          <p style="font-size: 0.9rem; color: #666">
+            Paste from clipboard (Ctrl/Cmd+V)
+          </p>
+          <button onclick="document.getElementById('rdUploader').click()">
+            Choose File
+          </button>
+          <input type="file" id="rdUploader" accept="image/*" />
+        </div>
+
+        <div id="rdMain">
+          <!-- Left: Results -->
+          <div>
+            <p id="rdStatus"></p>
+            <div id="rdResultBox" class="hidden">
+              <h3>Decoded Data</h3>
+              <button id="rdCopy">Copy Text</button>
+              <a
+                id="rdOpen"
+                class="btn link-btn hidden"
+                target="_blank"
+                rel="noopener noreferrer"
+                >Open Link</a
+              >
+              <div id="rdResult"></div>
+            </div>
+          </div>
+
+          <!-- Right: Image Preview -->
+          <div>
+            <div class="image-wrapper">
+              <button id="rdRemove">✕ Remove</button>
+              <img id="rdPreview" alt="Preview" />
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <script>
+      const $ = (id) => document.getElementById(id);
+
+      /* ---------- Tabs ---------- */
+      const TABS = ["generate", "read"];
+      function route() {
+        const id = TABS.includes(location.hash.slice(1))
+          ? location.hash.slice(1)
+          : "generate";
+        TABS.forEach((t) =>
+          $("pane-" + t).classList.toggle("active", t === id),
+        );
+        document
+          .querySelectorAll("#tabs button")
+          .forEach((b) => b.classList.toggle("active", b.dataset.tab === id));
+      }
+      document.querySelectorAll("#tabs button").forEach((b) => {
+        b.onclick = () => (location.hash = b.dataset.tab);
+      });
+      window.addEventListener("hashchange", route);
+      route();
+      const readTabActive = () => $("pane-read").classList.contains("active");
+
+      /* =====================================================
+         GENERATOR
+         ===================================================== */
+      let qrCode;
+      let logoDataURL = null;
+
+      function createQrCode() {
+        qrCode = new QRCodeStyling({
+          width: 300,
+          height: 300,
+          type: "svg",
+          data: "",
+          image: undefined,
+          dotsOptions: { type: "square", color: "#000000" },
+          backgroundOptions: { color: "#ffffff" },
+          cornersSquareOptions: { type: "square", color: "#000000" },
+          cornersDotOptions: { type: "square", color: "#000000" },
+          imageOptions: { hideBackgroundDots: true, imageSize: 0.4, margin: 7 },
+        });
+        const mount = $("qrMount");
+        mount.innerHTML = "";
+        qrCode.append(mount);
+      }
+      createQrCode();
+
+      function togglePlaceholder(show) {
+        $("qrPlaceholder").style.display = show ? "block" : "none";
+        $("qrMount").style.display = show ? "none" : "flex";
+      }
+
+      function updateQRCode() {
+        const data = $("textInput").value.trim();
+        const downloadBtn = $("downloadBtn");
+        const errorEl = $("qrError");
+        errorEl.classList.add("hidden");
+
+        if (!data) {
+          try {
+            qrCode.update({ data: "" });
+          } catch {}
+          togglePlaceholder(true);
+          downloadBtn.disabled = true;
+          return;
+        }
+
+        const options = {
+          data,
+          backgroundOptions: { color: $("bgColor").value },
+          dotsOptions: {
+            color: $("dotsColor").value,
+            type: $("dotsStyle").value,
+          },
+          cornersSquareOptions: {
+            color: $("cornerSquareColor").value,
+            type: $("cornerSquareStyle").value,
+          },
+          cornersDotOptions: {
+            color: $("cornerDotColor").value,
+            type: "square",
+          },
+          image: logoDataURL || undefined,
+        };
+        if (logoDataURL) {
+          options.imageOptions = {
+            hideBackgroundDots: true,
+            imageSize: 0.4,
+            margin: 7,
+          };
+        }
+
+        try {
+          qrCode.update(options);
+          togglePlaceholder(false);
+          downloadBtn.disabled = false;
+        } catch (err) {
+          createQrCode(); // reset the library's broken state
+          // The library throws plain strings, not Error objects
+          const msg =
+            typeof err === "string" ? err : err?.message || String(err);
+          errorEl.textContent = /overflow/i.test(msg)
+            ? "Too much text for a QR code. Shorten it (limit is roughly 1,600 bytes; non-ASCII characters count as 2-3)."
+            : "Couldn't generate QR code: " + msg;
+          errorEl.classList.remove("hidden");
+          togglePlaceholder(true);
+          downloadBtn.disabled = true;
+        }
+      }
+
+      $("textInput").addEventListener("input", updateQRCode);
+
+      ["bgColor", "dotsColor", "cornerSquareColor", "cornerDotColor"].forEach(
+        (id) => {
+          $(id).addEventListener("change", updateQRCode);
+        },
+      );
+      ["dotsStyle", "cornerSquareStyle"].forEach((id) => {
+        $(id).addEventListener("input", updateQRCode);
+      });
+
+      // Logo upload
+      $("logoInput").addEventListener("change", (e) => {
+        const file = e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = (event) => {
+          logoDataURL = event.target.result;
+          $("logoPreview").src = logoDataURL;
+          $("logoPreview").classList.remove("hidden");
+          $("clearLogo").classList.remove("hidden");
+          updateQRCode();
+        };
+        reader.readAsDataURL(file);
+      });
+
+      // Clear logo
+      $("clearLogo").addEventListener("click", () => {
+        logoDataURL = null;
+        $("logoInput").value = "";
+        $("logoPreview").classList.add("hidden");
+        $("clearLogo").classList.add("hidden");
+        updateQRCode();
+      });
+
+      // Accordion toggle
+      $("advancedHeader").addEventListener("click", () => {
+        const content = $("advancedContent");
+        const open = content.classList.toggle("show");
+        $("advancedHeader").textContent =
+          "Advanced Options " + (open ? "▲" : "▼");
+      });
+
+      // Download
+      $("downloadBtn").addEventListener("click", () => {
+        const name = $("fileName").value.trim() || "qr-code";
+        qrCode.download({ name, extension: $("fileFormat").value });
+      });
+
+      togglePlaceholder(true);
+
+      /* =====================================================
+         READER
+         ===================================================== */
+      const codeReader = new ZXing.BrowserMultiFormatReader();
+      let rdRun = 0;
+      let rdUrl = null;
+
+      function rdStatus(text, color) {
+        $("rdStatus").textContent = text;
+        $("rdStatus").style.color = color || "#666";
+      }
+
+      function loadImage(src) {
+        return new Promise((resolve, reject) => {
+          const img = new Image();
+          img.onload = () => resolve(img);
+          img.onerror = () => reject(new Error("Could not load image"));
+          img.src = src;
+        });
+      }
+
+      async function rdProcess(src, id) {
+        rdStatus("Scanning QR code...");
+        $("rdResultBox").classList.add("hidden");
+        $("rdOpen").classList.add("hidden");
+        try {
+          const img = await loadImage(src);
+          const res = await codeReader.decodeFromImageElement(img);
+          if (id !== rdRun) return;
+          $("rdResult").textContent = res.text;
+          rdStatus("QR code decoded successfully!", "#28a745");
+          $("rdResultBox").classList.remove("hidden");
+          if (/^https?:\/\//i.test(res.text)) {
+            $("rdOpen").href = res.text;
+            $("rdOpen").classList.remove("hidden");
+          }
+        } catch (err) {
+          if (id !== rdRun) return;
+          $("rdResult").textContent = "No QR code found in image.";
+          rdStatus("No QR code detected.", "#dc3545");
+          $("rdResultBox").classList.remove("hidden");
+        }
+      }
+
+      function rdHandleFile(file) {
+        if (!file || !file.type.startsWith("image/")) return;
+        if (rdUrl) URL.revokeObjectURL(rdUrl);
+        rdUrl = URL.createObjectURL(file);
+        $("rdPreview").src = rdUrl;
+        $("rdUpload").style.display = "none";
+        $("rdMain").classList.add("show");
+        rdProcess(rdUrl, ++rdRun);
+      }
+
+      $("rdUploader").addEventListener("change", (e) =>
+        rdHandleFile(e.target.files[0]),
+      );
+
+      const rdArea = $("rdUpload");
+      rdArea.addEventListener("dragover", (e) => {
+        e.preventDefault();
+        rdArea.classList.add("drag-over");
+      });
+      rdArea.addEventListener("dragleave", () =>
+        rdArea.classList.remove("drag-over"),
+      );
+      rdArea.addEventListener("drop", (e) => {
+        e.preventDefault();
+        rdArea.classList.remove("drag-over");
+        rdHandleFile(e.dataTransfer.files[0]);
+      });
+
+      document.addEventListener("paste", (e) => {
+        if (!readTabActive()) return;
+        for (const item of e.clipboardData.items) {
+          if (item.type.startsWith("image/")) {
+            rdHandleFile(item.getAsFile());
+            break;
+          }
+        }
+      });
+
+      $("rdRemove").addEventListener("click", () => {
+        rdRun++;
+        if (rdUrl) URL.revokeObjectURL(rdUrl);
+        rdUrl = null;
+        $("rdMain").classList.remove("show");
+        $("rdResultBox").classList.add("hidden");
+        $("rdOpen").classList.add("hidden");
+        rdStatus("");
+        $("rdUpload").style.display = "block";
+        $("rdUploader").value = "";
+        $("rdPreview").removeAttribute("src");
+      });
+
+      $("rdCopy").addEventListener("click", async () => {
+        try {
+          await navigator.clipboard.writeText($("rdResult").textContent);
+          $("rdCopy").textContent = "Copied!";
+          setTimeout(() => ($("rdCopy").textContent = "Copy Text"), 2000);
+        } catch (err) {
+          console.error("Failed to copy:", err);
+        }
+      });
+    </script>
+  </body>
+</html>
