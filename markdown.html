@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Markdown Preview</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  </head>
+  <body class="app">
+    <header class="bar">
+      <a href="/" class="back" title="Back to Home">←</a>
+      <strong class="title">Markdown Preview</strong>
+      <div class="tabs">
+        <button class="btn-ghost" data-tab="edit">Edit</button>
+        <button class="btn-ghost" data-tab="preview">Preview</button>
+      </div>
+      <span class="spacer"></span>
+      <button id="mdCopyHtml">Copy HTML</button>
+      <button id="mdDownload" class="btn-ghost">Download .md</button>
+      <button id="mdClear" class="btn-danger">Clear</button>
+    </header>
+
+    <main class="workspace">
+      <section class="pane" id="pane-edit">
+        <textarea id="mdInput" spellcheck="false" placeholder="# Write markdown here"></textarea>
+      </section>
+      <section class="pane" id="pane-preview">
+        <article id="mdPreview" class="md-preview"></article>
+      </section>
+    </main>
+    <script type="module" src="/src/tools/markdown/main.ts"></script>
+  </body>
+</html>
