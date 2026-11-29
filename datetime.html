@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Date &amp; Time Converter</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  </head>
+  <body>
+    <main class="container">
+      <h1>Date &amp; Time Converter</h1>
+      <p><a href="/">← Back to Home</a></p>
+      <p class="hint">Your detected timezone: <strong id="localZone"></strong></p>
+
+      <div class="tabs">
+        <button class="btn-ghost" data-tab="timestamp">Unix timestamp</button>
+        <button class="btn-ghost" data-tab="convert">Convert timezones</button>
+      </div>
+
+      <section class="pane" id="pane-timestamp">
+        <p class="hint">
+          Paste a Unix timestamp in seconds or milliseconds. The unit is inferred from its magnitude.
+        </p>
+        <div class="field">
+          <label for="timestamp">Timestamp</label>
+          <input id="timestamp" type="text" inputmode="decimal"
+                 placeholder="e.g. 1735689600 or 1735689600000" />
+        </div>
+        <div class="field">
+          <label for="timestampZone">Show this time in</label>
+          <select id="timestampZone"></select>
+        </div>
+        <div id="timestampResult" class="result" aria-live="polite"></div>
+      </section>
+
+      <section class="pane" id="pane-convert">
+        <p class="hint">
+          Enter the wall-clock time where it occurs, choose the timezones, then press Convert.
+          The source defaults to your detected timezone.
+        </p>
+        <div class="hint">Quick presets (e.g. episode release times):</div>
+        <div class="chips" id="presets"></div>
+
+        <form id="convertForm">
+          <div class="field">
+            <label for="dateTime">Date and time</label>
+            <input id="dateTime" type="datetime-local" step="1" required />
+          </div>
+          <div class="grid-2">
+            <div class="field">
+              <label for="sourceZone">Source timezone</label>
+              <select id="sourceZone"></select>
+            </div>
+            <div class="field">
+              <label for="targetZone">Convert to timezone</label>
+              <select id="targetZone"></select>
+            </div>
+          </div>
+          <button type="submit">Convert</button>
+        </form>
+
+        <div class="field">
+          <div id="convertResult" class="result" aria-live="polite"></div>
+        </div>
+
+        <div id="historyBox" class="hidden">
+          <div class="history-head">
+            <h3>Recent conversions</h3>
+            <button type="button" id="clearHistory" class="btn-ghost">Clear</button>
+          </div>
+          <ul id="historyList"></ul>
+        </div>
+      </section>
+    </main>
+    <script type="module" src="/src/tools/datetime/main.ts"></script>
+  </body>
+</html>
