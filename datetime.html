@@ -6,16 +6,18 @@
     <title>Date &amp; Time Converter</title>
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   </head>
-  <body>
-    <main class="container">
-      <h1>Date &amp; Time Converter</h1>
-      <p><a href="/">← Back to Home</a></p>
-      <p class="hint">Your detected timezone: <strong id="localZone"></strong></p>
-
+  <body class="app">
+    <header class="bar">
+      <a href="/" class="back" title="Back to Home">←</a>
+      <strong class="title">Date &amp; Time Converter</strong>
       <div class="tabs">
         <button class="btn-ghost" data-tab="timestamp">Unix timestamp</button>
         <button class="btn-ghost" data-tab="convert">Convert timezones</button>
       </div>
+    </header>
+    <main class="workspace">
+      <div class="content">
+      <p class="hint">Your detected timezone: <strong id="localZone"></strong></p>
 
       <section class="pane" id="pane-timestamp">
         <p class="hint">
@@ -71,6 +73,7 @@
           <ul id="historyList"></ul>
         </div>
       </section>
+      </div>
     </main>
     <script type="module" src="/src/tools/datetime/main.ts"></script>
   </body>

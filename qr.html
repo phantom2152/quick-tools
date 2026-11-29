@@ -6,15 +6,17 @@
     <title>QR Code Tools</title>
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   </head>
-  <body>
-    <main class="container">
-      <h1>QR Code Tools</h1>
-      <p><a href="/">← Back to Home</a></p>
-
+  <body class="app">
+    <header class="bar">
+      <a href="/" class="back" title="Back to Home">←</a>
+      <strong class="title">QR Code Tools</strong>
       <div class="tabs">
         <button class="btn-ghost" data-tab="generate">Generate</button>
         <button class="btn-ghost" data-tab="read">Read</button>
       </div>
+    </header>
+    <main class="workspace">
+      <div class="content">
 
       <section class="pane" id="pane-generate">
         <div class="field">
@@ -64,6 +66,7 @@
           <div><img id="rdPreview" alt="Uploaded image" /></div>
         </div>
       </section>
+      </div>
     </main>
     <script type="module" src="/src/tools/qr/main.ts"></script>
   </body>

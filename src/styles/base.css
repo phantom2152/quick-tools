@@ -1,3 +1,5 @@
+@import "./layout.css";
+
 :root {
   --bg: #1b1e24;
   --surface: #242831;

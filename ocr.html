@@ -6,10 +6,13 @@
     <title>OCR Text Extractor</title>
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   </head>
-  <body>
-    <main class="container">
-      <h1>OCR Text Extractor</h1>
-      <p><a href="/">← Back to Home</a></p>
+  <body class="app">
+    <header class="bar">
+      <a href="/" class="back" title="Back to Home">←</a>
+      <strong class="title">OCR Text Extractor</strong>
+    </header>
+    <main class="workspace">
+      <div class="content wide">
 
       <div class="upload-area" id="ocrUpload" role="button" tabindex="0">
         <p>Click to choose an image, or drag &amp; drop one here</p>
@@ -28,6 +31,7 @@
           </div>
         </div>
         <div><img id="ocrPreview" alt="Uploaded image" /></div>
+      </div>
       </div>
     </main>
     <script type="module" src="/src/tools/ocr/main.ts"></script>

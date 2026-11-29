@@ -6,11 +6,12 @@
     <title>Text &amp; Data Tools</title>
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   </head>
-  <body>
-    <main class="container wide">
-      <h1>Text &amp; Data Tools</h1>
-      <p><a href="/">← Back to Home</a></p>
-      <div class="layout">
+  <body class="app">
+    <header class="bar">
+      <a href="/" class="back" title="Back to Home">←</a>
+      <strong class="title">Text &amp; Data Tools</strong>
+    </header>
+    <main class="workspace has-side">
         <nav class="side">
           <button class="btn-ghost" data-tab="json">JSON</button>
           <button class="btn-ghost" data-tab="csv">JSON ⇄ CSV</button>
@@ -150,7 +151,6 @@
             </div><p id="escMsg" class="hint"></p>
           </section>
         </div>
-      </div>
     </main>
     <script type="module" src="/src/tools/text/main.ts"></script>
   </body>
