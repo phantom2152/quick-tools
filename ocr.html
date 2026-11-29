@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>OCR Text Extractor</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  </head>
+  <body>
+    <main class="container">
+      <h1>OCR Text Extractor</h1>
+      <p><a href="/">← Back to Home</a></p>
+
+      <div class="upload-area" id="ocrUpload" role="button" tabindex="0">
+        <p>Click to choose an image, or drag &amp; drop one here</p>
+        <p class="hint">You can also paste from the clipboard (Ctrl/Cmd+V)</p>
+        <input type="file" id="ocrUploader" accept="image/*" />
+      </div>
+
+      <div id="ocrMain" class="read-layout hidden">
+        <div>
+          <progress id="ocrProgress" max="100" value="0"></progress>
+          <p id="ocrStatus" class="hint"></p>
+          <div id="ocrResult" class="result"></div>
+          <div class="actions">
+            <button id="ocrCopy">Copy text</button>
+            <button id="ocrReset" class="btn-ghost">Scan another</button>
+          </div>
+        </div>
+        <div><img id="ocrPreview" alt="Uploaded image" /></div>
+      </div>
+    </main>
+    <script type="module" src="/src/tools/ocr/main.ts"></script>
+  </body>
+</html>
