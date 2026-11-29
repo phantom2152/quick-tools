@@ -11,27 +11,31 @@
       <a href="/" class="back" title="Back to Home">←</a>
       <strong class="title">OCR Text Extractor</strong>
     </header>
-    <main class="workspace">
-      <div class="content wide">
+    <main class="workspace fill">
+      <div class="content fill wide">
+        <div class="upload-area" id="ocrUpload" role="button" tabindex="0">
+          <p>Click to choose an image, or drag &amp; drop one here</p>
+          <p class="hint">You can also paste from the clipboard (Ctrl/Cmd+V)</p>
+          <input type="file" id="ocrUploader" accept="image/*" />
+        </div>
 
-      <div class="upload-area" id="ocrUpload" role="button" tabindex="0">
-        <p>Click to choose an image, or drag &amp; drop one here</p>
-        <p class="hint">You can also paste from the clipboard (Ctrl/Cmd+V)</p>
-        <input type="file" id="ocrUploader" accept="image/*" />
-      </div>
-
-      <div id="ocrMain" class="read-layout hidden">
-        <div>
-          <progress id="ocrProgress" max="100" value="0"></progress>
-          <p id="ocrStatus" class="hint"></p>
-          <div id="ocrResult" class="result"></div>
-          <div class="actions">
-            <button id="ocrCopy">Copy text</button>
-            <button id="ocrReset" class="btn-ghost">Scan another</button>
+        <div id="ocrMain" class="split hidden">
+          <div class="panel">
+            <div class="panel-head">
+              <p id="ocrStatus" class="hint"></p>
+              <div class="actions">
+                <button id="ocrCopy">Copy text</button>
+                <button id="ocrReset" class="btn-ghost">Scan another</button>
+              </div>
+            </div>
+            <progress id="ocrProgress" max="100" value="0"></progress>
+            <div id="ocrResult" class="panel-body result"></div>
+          </div>
+          <div class="panel">
+            <div class="panel-head"><strong>Image</strong></div>
+            <div class="panel-body center"><img id="ocrPreview" alt="Uploaded image" /></div>
           </div>
         </div>
-        <div><img id="ocrPreview" alt="Uploaded image" /></div>
-      </div>
       </div>
     </main>
     <script type="module" src="/src/tools/ocr/main.ts"></script>
