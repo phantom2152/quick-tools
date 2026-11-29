@@ -12,5 +12,9 @@
     "@types/node": "^26.6.11",
     "typescript": "~7.0.2",
     "vite": "^8.4.0"
+  },
+  "dependencies": {
+    "lean-qr": "^2.7.4",
+    "qr-scanner": "^1.4.2"
   }
 }

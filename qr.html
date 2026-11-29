@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>QR Code Tools</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  </head>
+  <body>
+    <main class="container">
+      <h1>QR Code Tools</h1>
+      <p><a href="/">← Back to Home</a></p>
+
+      <div class="tabs">
+        <button class="btn-ghost" data-tab="generate">Generate</button>
+        <button class="btn-ghost" data-tab="read">Read</button>
+      </div>
+
+      <section class="pane" id="pane-generate">
+        <div class="field">
+          <label for="qrText">Text or URL</label>
+          <textarea id="qrText" placeholder="Enter text or a URL..."></textarea>
+          <p id="qrError" class="error hidden"></p>
+        </div>
+
+        <div class="field">
+          <label for="qrLevel">Error correction</label>
+          <select id="qrLevel">
+            <option value="L">Low</option>
+            <option value="M" selected>Medium</option>
+            <option value="Q">Quartile</option>
+            <option value="H">High</option>
+          </select>
+        </div>
+
+        <div class="preview-box">
+          <p id="qrPlaceholder">Your QR code will appear here</p>
+          <img id="qrPreview" class="hidden" alt="Generated QR code" />
+        </div>
+
+        <div class="actions">
+          <button id="qrDownloadSvg" disabled>Download SVG</button>
+          <button id="qrDownloadPng" disabled>Download PNG</button>
+        </div>
+      </section>
+
+      <section class="pane" id="pane-read">
+        <div class="upload-area" id="rdUpload" role="button" tabindex="0">
+          <p>Click to choose an image, or drag &amp; drop one here</p>
+          <p class="hint">You can also paste from the clipboard (Ctrl/Cmd+V)</p>
+          <input type="file" id="rdUploader" accept="image/*" />
+        </div>
+
+        <div id="rdMain" class="read-layout hidden">
+          <div>
+            <p id="rdStatus" class="hint"></p>
+            <div id="rdResult" class="result"></div>
+            <div class="actions">
+              <button id="rdCopy">Copy text</button>
+              <a id="rdOpen" class="btn hidden" target="_blank" rel="noopener noreferrer">Open link</a>
+              <button id="rdReset" class="btn-ghost">Scan another</button>
+            </div>
+          </div>
+          <div><img id="rdPreview" alt="Uploaded image" /></div>
+        </div>
+      </section>
+    </main>
+    <script type="module" src="/src/tools/qr/main.ts"></script>
+  </body>
+</html>
