@@ -34,11 +34,13 @@ label { display: block; margin-bottom: 0.35rem; font-weight: 600; }
 .chips { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.5rem; }
 
 .ok { color: var(--ok); }
+.warn { color: #d29922; font-size: 0.92rem; }
 .btn-danger { background: var(--danger); }
 .btn-danger:hover { background: #c93c40; }
 .actions { display: flex; flex-wrap: wrap; gap: 0.5rem; }
 
 input[type="file"] { display: none; }
+input[type="checkbox"] { width: auto; }
 
 .upload-area {
   border: 2px dashed var(--border);

@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Text &amp; Data Tools</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  </head>
+  <body>
+    <main class="container wide">
+      <h1>Text &amp; Data Tools</h1>
+      <p><a href="/">← Back to Home</a></p>
+      <div class="layout">
+        <nav class="side">
+          <button class="btn-ghost" data-tab="json">JSON</button>
+          <button class="btn-ghost" data-tab="csv">JSON ⇄ CSV</button>
+          <button class="btn-ghost" data-tab="diff">Diff</button>
+          <button class="btn-ghost" data-tab="encode">Base64 / URL</button>
+          <button class="btn-ghost" data-tab="jwt">JWT</button>
+          <button class="btn-ghost" data-tab="hash">Hash</button>
+          <button class="btn-ghost" data-tab="uuid">UUID</button>
+          <button class="btn-ghost" data-tab="case">Case</button>
+          <button class="btn-ghost" data-tab="count">Word count</button>
+          <button class="btn-ghost" data-tab="lines">Line tools</button>
+          <button class="btn-ghost" data-tab="escape">Escape</button>
+        </nav>
+        <div class="content">
+          <section class="pane" id="pane-json">
+            <h2>JSON</h2>
+            <div class="field"><label for="jsonIn">Input</label><textarea id="jsonIn" class="mono"></textarea></div>
+            <div class="actions">
+              <button id="jsonFormat">Format</button><button id="jsonMin" class="btn-ghost">Minify</button>
+              <button id="jsonSort" class="btn-ghost">Format + sort keys</button><button id="jsonYaml" class="btn-ghost">→ YAML</button>
+              <button id="jsonUnwrap" class="btn-ghost">Unescape + format</button>
+              <select id="jsonIndent" aria-label="Indent"><option value="2">2 spaces</option><option value="4">4 spaces</option><option value="tab">Tab</option></select>
+            </div>
+            <p id="jsonMsg" class="hint"></p>
+            <div class="field"><label for="jsonOut">Output</label><textarea id="jsonOut" class="mono" readonly></textarea></div>
+            <button class="btn-ghost" data-copy="jsonOut">Copy output</button>
+          </section>
+
+          <section class="pane" id="pane-csv">
+            <h2>JSON ⇄ CSV</h2>
+            <div class="field"><label for="csvIn">Input</label><textarea id="csvIn" class="mono"></textarea></div>
+            <div class="row">
+              <label for="csvDelim">Delimiter</label>
+              <select id="csvDelim"><option value=",">Comma</option><option value=";">Semicolon</option><option value="&#9;">Tab</option><option value="|">Pipe</option></select>
+              <button id="toCsv">JSON → CSV</button>
+              <button id="toJson" class="btn-ghost">CSV → JSON</button>
+            </div>
+            <p id="csvMsg" class="hint"></p>
+            <div class="field"><label for="csvOut">Output</label><textarea id="csvOut" class="mono" readonly></textarea></div>
+            <div class="actions"><button class="btn-ghost" data-copy="csvOut">Copy output</button></div>
+          </section>
+
+          <section class="pane" id="pane-diff">
+            <h2>Diff</h2>
+            <div class="grid-2">
+              <div class="field"><label for="diffA">Text A</label><textarea id="diffA" class="mono"></textarea></div>
+              <div class="field"><label for="diffB">Text B</label><textarea id="diffB" class="mono"></textarea></div>
+            </div>
+            <div class="row"><label><input type="checkbox" id="diffWs" /> Ignore trailing whitespace</label><label><input type="checkbox" id="diffCase" /> Ignore case</label></div>
+            <div class="actions"><button id="diffGo">Compare</button><button class="btn-ghost" data-copy="diffOut">Copy output</button></div>
+            <p id="diffMsg" class="hint"></p><div id="diffOut" class="result"></div>
+          </section>
+
+          <section class="pane" id="pane-encode">
+            <h2>Base64 / URL</h2>
+            <div class="field"><label for="encIn">Input</label><textarea id="encIn" class="mono"></textarea></div>
+            <div class="actions">
+              <button data-enc="b64e">Base64 encode</button><button data-enc="b64d" class="btn-ghost">Base64 decode</button>
+              <button data-enc="b64ue" class="btn-ghost">Base64URL encode</button><button data-enc="b64ud" class="btn-ghost">Base64URL decode</button>
+              <button data-enc="urle" class="btn-ghost">URL encode</button><button data-enc="urld" class="btn-ghost">URL decode</button>
+            </div><p id="encMsg" class="hint"></p>
+            <div class="field"><label for="encOut">Output</label><textarea id="encOut" class="mono" readonly></textarea></div>
+            <button class="btn-ghost" data-copy="encOut">Copy output</button>
+          </section>
+
+          <section class="pane" id="pane-jwt">
+            <h2>JWT</h2>
+            <div class="field"><label for="jwtIn">JWT</label><textarea id="jwtIn" class="mono"></textarea></div>
+            <p id="jwtMsg" class="hint"></p>
+            <div class="grid-2">
+              <div><h3>Header</h3><div class="result" id="jwtHead"></div></div>
+              <div><h3>Payload</h3><div class="result" id="jwtBody"></div></div>
+            </div>
+            <p class="hint">Decoding only. The signature is not verified.</p>
+          </section>
+
+          <section class="pane" id="pane-hash">
+            <h2>Hash</h2>
+            <div class="field"><label for="hashIn">Text</label><textarea id="hashIn" class="mono"></textarea></div>
+            <div class="row">
+              <span>or file:</span>
+              <button type="button" id="hashPick" class="btn-ghost">Choose file</button>
+              <input type="file" id="hashFile" />
+              <label><input type="checkbox" id="hashUpper" /> Uppercase</label>
+            </div>
+            <p id="hashMsg" class="hint"></p>
+            <div id="hashOut"></div>
+          </section>
+
+          <section class="pane" id="pane-uuid">
+            <h2>UUID</h2>
+            <div class="row">
+              <label for="uuidCount">Count</label><input type="number" id="uuidCount" value="5" min="1" max="500" />
+              <label><input type="checkbox" id="uuidUpper" /> Uppercase</label>
+              <label><input type="checkbox" id="uuidNoDash" /> No dashes</label>
+              <button id="uuidGo">Generate</button>
+            </div>
+            <div class="field"><textarea id="uuidOut" class="mono" readonly></textarea></div>
+            <div class="actions"><button class="btn-ghost" data-copy="uuidOut">Copy all</button></div>
+          </section>
+
+          <section class="pane" id="pane-case">
+            <h2>Case</h2>
+            <div class="grid-2">
+              <div class="field"><label for="caseIn">Input</label><textarea id="caseIn" class="mono"></textarea></div>
+              <div class="field"><label for="caseOut">Output</label><textarea id="caseOut" class="mono" readonly></textarea></div>
+            </div>
+            <div id="caseBtns" class="actions"></div>
+          </section>
+
+          <section class="pane" id="pane-count">
+            <h2>Word count</h2>
+            <div class="field"><label for="countIn">Text</label><textarea id="countIn" class="mono"></textarea></div>
+            <div id="countOut" class="result"></div>
+          </section>
+
+          <section class="pane" id="pane-lines">
+            <h2>Line tools</h2>
+            <div class="grid-2">
+              <div class="field"><label for="linesIn">Input</label><textarea id="linesIn" class="mono"></textarea></div>
+              <div class="field"><label for="linesOut">Output</label><textarea id="linesOut" class="mono" readonly></textarea></div>
+            </div>
+            <label class="row"><input type="checkbox" id="linesCi" /> Ignore case</label>
+            <div id="linesBtns" class="actions"></div><p id="linesMsg" class="hint"></p><button class="btn-ghost" data-copy="linesOut">Copy output</button>
+          </section>
+
+          <section class="pane" id="pane-escape">
+            <h2>Escape / unescape</h2>
+            <div class="grid-2">
+              <div class="field"><label for="escIn">Input</label><textarea id="escIn" class="mono"></textarea></div>
+              <div class="field"><label for="escOut">Output</label><textarea id="escOut" class="mono" readonly></textarea></div>
+            </div>
+            <div class="actions">
+              <button data-esc="jsonEsc">JSON escape</button><button data-esc="jsonUnesc" class="btn-ghost">JSON unescape</button>
+              <button data-esc="htmlEsc" class="btn-ghost">HTML escape</button><button data-esc="htmlUnesc" class="btn-ghost">HTML unescape</button>
+              <button class="btn-ghost" data-copy="escOut">Copy output</button>
+            </div><p id="escMsg" class="hint"></p>
+          </section>
+        </div>
+      </div>
+    </main>
+    <script type="module" src="/src/tools/text/main.ts"></script>
+  </body>
+</html>
