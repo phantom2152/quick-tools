@@ -32,19 +32,6 @@ body {
   padding: 2rem 1rem;
 }
 
-.container {
-  max-width: 800px;
-  margin: 0 auto;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  padding: 2rem;
-}
-
-h1 {
-  margin-bottom: 1.5rem;
-}
-
 a {
   color: var(--accent);
   text-decoration: none;

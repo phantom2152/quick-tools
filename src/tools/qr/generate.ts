@@ -1,6 +1,6 @@
 import { $ } from "../../lib/dom";
+import { downloadBlob } from "../../lib/download";
 import {
-  downloadBlob,
   makeMatrix,
   svgDataUrl,
   toCanvas,
