@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Converter</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  </head>
+  <body class="app">
+    <header class="bar">
+      <a href="/" class="back" title="Back to Home">←</a>
+      <strong class="title">Converter</strong>
+    </header>
+    <main class="workspace has-side">
+      <nav class="side">
+        <button class="btn-ghost" data-tab="length">Length</button>
+      </nav>
+      <div class="content">
+        <section class="pane" id="pane-length"></section>
+      </div>
+    </main>
+    <script type="module" src="/src/tools/convert/main.ts"></script>
+  </body>
+</html>

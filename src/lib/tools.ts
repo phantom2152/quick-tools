@@ -21,7 +21,16 @@ export const tools: Tool[] = [
     title: "Date & Time Converter",
     description: "Unix timestamps and timezones",
   },
-  { slug: "markdown", title: "Markdown Preview", description: "Live markdown editor and preview" },
+  {
+    slug: "markdown",
+    title: "Markdown Preview",
+    description: "Live markdown editor and preview",
+  },
+  {
+    slug: "convert",
+    title: "Converter",
+    description: "Unit and format converters",
+  },
 ];
 
 export const toolHref = (t: Tool) => `${t.slug}.html`;
