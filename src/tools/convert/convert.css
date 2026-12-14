@@ -86,3 +86,39 @@ h3 {
   font-size: 0.9rem;
   overflow-wrap: anywhere;
 }
+
+.fmt-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 0.5rem;
+}
+.fmt-table th,
+.fmt-table td {
+  padding: 0.4rem 0.5rem;
+  border-bottom: 1px solid var(--border);
+  vertical-align: middle;
+}
+.fmt-table th {
+  text-align: left;
+  font-weight: 600;
+  width: 8rem;
+  white-space: nowrap;
+}
+.fmt-table td:last-child {
+  width: 1%;
+  text-align: right;
+}
+.fmt-table button {
+  min-width: 6rem;
+  padding: 0.3rem 0.7rem;
+  font-size: 0.85rem;
+}
+
+.fmt-value {
+  font-family: ui-monospace, Menlo, Consolas, monospace;
+  font-size: 0.9rem;
+  overflow-wrap: anywhere;
+}
+.muted {
+  color: var(--muted);
+}
