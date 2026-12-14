@@ -29,6 +29,22 @@ export function linear(
   };
 }
 
+export function affine(
+  id: string,
+  label: string,
+  symbol: string,
+  scale: number,
+  offset: number,
+): Unit {
+  return {
+    id,
+    label,
+    symbol,
+    toBase: (v) => v * scale + offset,
+    fromBase: (v) => (v - offset) / scale,
+  };
+}
+
 export function convert(value: number, from: Unit, to: Unit): number {
   return to.fromBase(from.toBase(value));
 }

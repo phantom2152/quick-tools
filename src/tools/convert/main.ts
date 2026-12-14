@@ -7,8 +7,10 @@ import { initUnitPanel } from "./unit-panel";
 import { initNumberPanel } from "./number/panel";
 import { length } from "./categories/length";
 import { weight } from "./categories/weight";
+import { temperature } from "./categories/temperature";
 
-initTabs(["length", "number", "weight"]);
+initTabs(["length", "number", "weight", "temperature"]);
 initUnitPanel($("pane-length"), length);
 initNumberPanel($("pane-number"));
 initUnitPanel($("pane-weight"), weight);
+initUnitPanel($("pane-temperature"), temperature);
