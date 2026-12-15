@@ -41,7 +41,16 @@
           The source defaults to your detected timezone.
         </p>
         <div class="hint">Quick presets (e.g. episode release times):</div>
-        <div class="chips" id="presets"></div>
+        <div class="chips" id="presets">
+          <button type="button" class="btn-ghost"
+                  data-preset-source="Asia/Tokyo" data-preset-target="Asia/Kolkata">
+            Japan → India
+          </button>
+          <button type="button" class="btn-ghost"
+                  data-preset-source="America/Los_Angeles" data-preset-target="Asia/Kolkata">
+            US Pacific → India
+          </button>
+        </div>
 
         <form id="convertForm">
           <div class="field">

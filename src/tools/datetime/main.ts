@@ -54,25 +54,24 @@ timestampInput.addEventListener("input", updateTimestamp);
 timestampZone.addEventListener("change", updateTimestamp);
 
 interface Pair { source: string; target: string }
-const PRESETS: (Pair & { label: string })[] = [
-  { label: "Japan → India", source: "Asia/Tokyo", target: "Asia/Kolkata" },
-  { label: "US Pacific → India", source: "America/Los_Angeles", target: "Asia/Kolkata" },
+const presetButtons = [
+  ...document.querySelectorAll<HTMLButtonElement>(
+    "#presets [data-preset-source][data-preset-target]",
+  ),
 ];
 const isPreset = (s: string, t: string) =>
-  PRESETS.some((p) => p.source === s && p.target === t);
+  presetButtons.some(
+    (btn) =>
+      btn.dataset.presetSource === s && btn.dataset.presetTarget === t,
+  );
 
-for (const p of PRESETS) {
-  const btn = document.createElement("button");
-  btn.type = "button";
-  btn.className = "btn-ghost";
-  btn.textContent = p.label;
+for (const btn of presetButtons) {
   btn.addEventListener("click", () => {
-    sourceZone.value = p.source;
-    targetZone.value = p.target;
+    sourceZone.value = btn.dataset.presetSource!;
+    targetZone.value = btn.dataset.presetTarget!;
     show(convertResult, "");
     dateTimeInput.focus();
   });
-  $("presets").append(btn);
 }
 
 interface HistoryEntry extends Pair { value: string }
