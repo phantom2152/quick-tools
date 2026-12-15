@@ -8,6 +8,7 @@ export function initLines() {
   const out = $<HTMLTextAreaElement>("linesOut");
   const msg = $("linesMsg");
   const buttons = $("linesBtns");
+  const copy = buttons.querySelector<HTMLButtonElement>("[data-copy]")!;
 
   for (const [name, op] of Object.entries(LINE_OPS)) {
     const button = document.createElement("button");
@@ -20,6 +21,6 @@ export function initLines() {
       out.value = outputLines.join("\n");
       setMsg(msg, `${inputLines.length} lines in, ${outputLines.length} lines out`);
     });
-    buttons.append(button);
+    buttons.insertBefore(button, copy);
   }
 }
