@@ -30,7 +30,7 @@
             <h2>JSON</h2>
             <div class="field"><label for="jsonIn">Input</label><textarea id="jsonIn" class="mono"></textarea></div>
             <div class="actions">
-              <button id="jsonFormat">Format</button><button id="jsonMin" class="btn-ghost">Minify</button>
+              <button id="jsonFormat" class="btn-ghost">Format</button><button id="jsonMin" class="btn-ghost">Minify</button>
               <button id="jsonSort" class="btn-ghost">Format + sort keys</button><button id="jsonYaml" class="btn-ghost">→ YAML</button>
               <button id="jsonUnwrap" class="btn-ghost">Unescape + format</button>
               <select id="jsonIndent" aria-label="Indent"><option value="2">2 spaces</option><option value="4">4 spaces</option><option value="tab">Tab</option></select>
@@ -69,7 +69,7 @@
             <h2>Base64 / URL</h2>
             <div class="field"><label for="encIn">Input</label><textarea id="encIn" class="mono"></textarea></div>
             <div class="actions">
-              <button data-enc="b64e">Base64 encode</button><button data-enc="b64d" class="btn-ghost">Base64 decode</button>
+              <button data-enc="b64e" class="btn-ghost">Base64 encode</button><button data-enc="b64d" class="btn-ghost">Base64 decode</button>
               <button data-enc="b64ue" class="btn-ghost">Base64URL encode</button><button data-enc="b64ud" class="btn-ghost">Base64URL decode</button>
               <button data-enc="urle" class="btn-ghost">URL encode</button><button data-enc="urld" class="btn-ghost">URL decode</button>
             </div><p id="encMsg" class="hint"></p>
@@ -155,7 +155,7 @@
               <div class="field"><label for="escOut">Output</label><textarea id="escOut" class="mono" readonly></textarea></div>
             </div>
             <div class="actions">
-              <button data-esc="jsonEsc">JSON escape</button><button data-esc="jsonUnesc" class="btn-ghost">JSON unescape</button>
+              <button data-esc="jsonEsc" class="btn-ghost">JSON escape</button><button data-esc="jsonUnesc" class="btn-ghost">JSON unescape</button>
               <button data-esc="htmlEsc" class="btn-ghost">HTML escape</button><button data-esc="htmlUnesc" class="btn-ghost">HTML unescape</button>
               <button class="btn-ghost" data-copy="escOut">Copy output</button>
             </div><p id="escMsg" class="hint"></p>
