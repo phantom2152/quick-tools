@@ -22,35 +22,6 @@ const SLIDERS = [
 ] as const;
 
 export function initColorPanel(pane: HTMLElement) {
-  pane.innerHTML = `
-    <h2>Color</h2>
-    <p class="hint">Pick a color, drag the sliders, or type a HEX, RGB, or HSL value.</p>
-    <div class="color-layout">
-      <input id="color-picker" class="color-swatch" type="color" aria-label="Color picker" />
-      <div class="color-fields">
-        ${FORMATS.map(
-          (f) => `
-          <div class="color-field">
-            <label for="color-${f}">${f.toUpperCase()}</label>
-            <input id="color-${f}" type="text" autocomplete="off" spellcheck="false" />
-            <button type="button" class="btn-ghost" data-copy="${f}">Copy</button>
-            <small id="color-${f}-error" aria-live="polite"></small>
-          </div>`,
-        ).join("")}
-      </div>
-      <div class="color-sliders">
-        ${SLIDERS.map(
-          ({ key, label, max }) => `
-          <div class="color-slider">
-            <label for="color-${key}">${label}</label>
-            <input id="color-${key}" type="range" min="0" max="${max}" step="1" />
-            <output id="color-${key}-out"></output>
-          </div>`,
-        ).join("")}
-      </div>
-    </div>
-  `;
-
   const q = <T extends HTMLElement>(id: string) =>
     pane.querySelector<T>(`#color-${id}`)!;
   const picker = q<HTMLInputElement>("picker");

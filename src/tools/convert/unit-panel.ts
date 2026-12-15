@@ -9,31 +9,6 @@ import {
 
 export function initUnitPanel(pane: HTMLElement, cat: UnitCategory) {
   const id = cat.id;
-  pane.innerHTML = `
-    <h2>${cat.title}</h2>
-    <div class="convert-row">
-      <div class="field">
-        <label for="${id}-value">Value</label>
-        <input id="${id}-value" type="text" inputmode="decimal" placeholder="e.g. 12.5" autocomplete="off" />
-      </div>
-      <div class="field">
-        <label for="${id}-from">From</label>
-        <select id="${id}-from"></select>
-      </div>
-      <button type="button" class="btn-ghost swap" id="${id}-swap" title="Swap units" aria-label="Swap units">⇄</button>
-      <div class="field">
-        <label for="${id}-to">To</label>
-        <select id="${id}-to"></select>
-      </div>
-    </div>
-    <div class="result" id="${id}-result" aria-live="polite"></div>
-    <div class="actions field">
-      <button type="button" class="btn-ghost" id="${id}-copy">Copy result</button>
-    </div>
-    <h3>All units</h3>
-    <table class="unit-table"><tbody id="${id}-all"></tbody></table>
-  `;
-
   const q = <T extends HTMLElement>(suffix: string) =>
     pane.querySelector<T>(`#${id}-${suffix}`)!;
   const valueEl = q<HTMLInputElement>("value");

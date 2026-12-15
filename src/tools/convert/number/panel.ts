@@ -7,23 +7,6 @@ const copyText = (s: string) => s.split("  (")[0].replace(/…/g, "");
 
 /** Builds the number-format converter inside `pane`. */
 export function initNumberPanel(pane: HTMLElement) {
-  pane.innerHTML = `
-    <h2>Number</h2>
-    <p class="hint">Type a number in any format. Every other format updates live.</p>
-    <div class="grid-2">
-      <div class="field">
-        <label for="number-input">Value</label>
-        <input id="number-input" type="text" autocomplete="off" spellcheck="false" />
-      </div>
-      <div class="field">
-        <label for="number-from">Input as</label>
-        <select id="number-from"></select>
-      </div>
-    </div>
-    <div class="result" id="number-msg" aria-live="polite"></div>
-    <table class="fmt-table"><tbody id="number-rows"></tbody></table>
-  `;
-
   const q = <T extends HTMLElement>(id: string) =>
     pane.querySelector<T>(`#number-${id}`)!;
   const input = q<HTMLInputElement>("input");

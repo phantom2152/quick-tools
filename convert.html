@@ -20,11 +20,142 @@
         <button class="btn-ghost" data-tab="color">Color</button>
       </nav>
       <div class="content">
-        <section class="pane" id="pane-length"></section>
-        <section class="pane" id="pane-number"></section>
-        <section class="pane" id="pane-weight"></section>
-        <section class="pane" id="pane-temperature"></section>
-        <section class="pane" id="pane-color"></section>
+        <section class="pane" id="pane-length">
+          <h2>Length</h2>
+          <div class="convert-row">
+            <div class="field">
+              <label for="length-value">Value</label>
+              <input id="length-value" type="text" inputmode="decimal" placeholder="e.g. 12.5" autocomplete="off" />
+            </div>
+            <div class="field">
+              <label for="length-from">From</label>
+              <select id="length-from"></select>
+            </div>
+            <button type="button" class="btn-ghost swap" id="length-swap" title="Swap units" aria-label="Swap units">⇄</button>
+            <div class="field">
+              <label for="length-to">To</label>
+              <select id="length-to"></select>
+            </div>
+          </div>
+          <div class="result" id="length-result" aria-live="polite"></div>
+          <div class="actions field">
+            <button type="button" class="btn-ghost" id="length-copy">Copy result</button>
+          </div>
+          <h3>All units</h3>
+          <table class="unit-table"><tbody id="length-all"></tbody></table>
+        </section>
+
+        <section class="pane" id="pane-number">
+          <h2>Number</h2>
+          <p class="hint">Type a number in any format. Every other format updates live.</p>
+          <div class="grid-2">
+            <div class="field">
+              <label for="number-input">Value</label>
+              <input id="number-input" type="text" autocomplete="off" spellcheck="false" />
+            </div>
+            <div class="field">
+              <label for="number-from">Input as</label>
+              <select id="number-from"></select>
+            </div>
+          </div>
+          <div class="result" id="number-msg" aria-live="polite"></div>
+          <table class="fmt-table"><tbody id="number-rows"></tbody></table>
+        </section>
+
+        <section class="pane" id="pane-weight">
+          <h2>Weight</h2>
+          <div class="convert-row">
+            <div class="field">
+              <label for="weight-value">Value</label>
+              <input id="weight-value" type="text" inputmode="decimal" placeholder="e.g. 12.5" autocomplete="off" />
+            </div>
+            <div class="field">
+              <label for="weight-from">From</label>
+              <select id="weight-from"></select>
+            </div>
+            <button type="button" class="btn-ghost swap" id="weight-swap" title="Swap units" aria-label="Swap units">⇄</button>
+            <div class="field">
+              <label for="weight-to">To</label>
+              <select id="weight-to"></select>
+            </div>
+          </div>
+          <div class="result" id="weight-result" aria-live="polite"></div>
+          <div class="actions field">
+            <button type="button" class="btn-ghost" id="weight-copy">Copy result</button>
+          </div>
+          <h3>All units</h3>
+          <table class="unit-table"><tbody id="weight-all"></tbody></table>
+        </section>
+
+        <section class="pane" id="pane-temperature">
+          <h2>Temperature</h2>
+          <div class="convert-row">
+            <div class="field">
+              <label for="temperature-value">Value</label>
+              <input id="temperature-value" type="text" inputmode="decimal" placeholder="e.g. 12.5" autocomplete="off" />
+            </div>
+            <div class="field">
+              <label for="temperature-from">From</label>
+              <select id="temperature-from"></select>
+            </div>
+            <button type="button" class="btn-ghost swap" id="temperature-swap" title="Swap units" aria-label="Swap units">⇄</button>
+            <div class="field">
+              <label for="temperature-to">To</label>
+              <select id="temperature-to"></select>
+            </div>
+          </div>
+          <div class="result" id="temperature-result" aria-live="polite"></div>
+          <div class="actions field">
+            <button type="button" class="btn-ghost" id="temperature-copy">Copy result</button>
+          </div>
+          <h3>All units</h3>
+          <table class="unit-table"><tbody id="temperature-all"></tbody></table>
+        </section>
+
+        <section class="pane" id="pane-color">
+          <h2>Color</h2>
+          <p class="hint">Pick a color, drag the sliders, or type a HEX, RGB, or HSL value.</p>
+          <div class="color-layout">
+            <input id="color-picker" class="color-swatch" type="color" aria-label="Color picker" />
+            <div class="color-fields">
+              <div class="color-field">
+                <label for="color-hex">HEX</label>
+                <input id="color-hex" type="text" autocomplete="off" spellcheck="false" />
+                <button type="button" class="btn-ghost" data-copy="hex">Copy</button>
+                <small id="color-hex-error" aria-live="polite"></small>
+              </div>
+              <div class="color-field">
+                <label for="color-rgb">RGB</label>
+                <input id="color-rgb" type="text" autocomplete="off" spellcheck="false" />
+                <button type="button" class="btn-ghost" data-copy="rgb">Copy</button>
+                <small id="color-rgb-error" aria-live="polite"></small>
+              </div>
+              <div class="color-field">
+                <label for="color-hsl">HSL</label>
+                <input id="color-hsl" type="text" autocomplete="off" spellcheck="false" />
+                <button type="button" class="btn-ghost" data-copy="hsl">Copy</button>
+                <small id="color-hsl-error" aria-live="polite"></small>
+              </div>
+            </div>
+            <div class="color-sliders">
+              <div class="color-slider">
+                <label for="color-h">Hue</label>
+                <input id="color-h" type="range" min="0" max="360" step="1" />
+                <output id="color-h-out"></output>
+              </div>
+              <div class="color-slider">
+                <label for="color-s">Saturation</label>
+                <input id="color-s" type="range" min="0" max="100" step="1" />
+                <output id="color-s-out"></output>
+              </div>
+              <div class="color-slider">
+                <label for="color-l">Lightness</label>
+                <input id="color-l" type="range" min="0" max="100" step="1" />
+                <output id="color-l-out"></output>
+              </div>
+            </div>
+          </div>
+        </section>
       </div>
     </main>
     <script type="module" src="/src/tools/convert/main.ts"></script>
