@@ -12,6 +12,7 @@
   --danger: #e5484d;
   --ok: #3fb950;
   --radius: 8px;
+  --mono: ui-monospace, Menlo, Consolas, monospace;
   color-scheme: dark;
 }
 

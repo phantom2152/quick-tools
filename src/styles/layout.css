@@ -25,8 +25,27 @@ body.app {
 .content { max-width: 960px; margin: 0 auto; padding: 1.5rem 1rem; }
 .content.wide { max-width: 1200px; }
 
+.side button { text-align: left; }
+.side button.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+.has-side { display: grid; grid-template-columns: 180px 1fr; overflow: hidden; }
+.has-side .side {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding: 0.75rem;
+  border-right: 1px solid var(--border);
+  overflow: auto;
+}
+.has-side .content { max-width: none; width: 100%; margin: 0; padding: 1.5rem; overflow: auto; }
+
 @media (max-width: 600px) {
   .bar .title { display: none; }
+}
+
+@media (max-width: 800px) {
+  .has-side { grid-template-columns: 1fr; grid-template-rows: auto minmax(0, 1fr); }
+  .has-side .side { flex-direction: row; flex-wrap: wrap; border-right: 0; border-bottom: 1px solid var(--border); }
 }
 
 /* fill-height tool pages */

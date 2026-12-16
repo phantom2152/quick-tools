@@ -1,34 +1,14 @@
-.side button { text-align: left; }
-.side button.active { background: var(--accent); border-color: var(--accent); color: #fff; }
-
-.has-side { display: grid; grid-template-columns: 180px 1fr; overflow: hidden; }
-.has-side .side {
-  display: flex;
-  flex-direction: column;
-  gap: 0.25rem;
-  padding: 0.75rem;
-  border-right: 1px solid var(--border);
-  overflow: auto;
-}
-.has-side .content { max-width: none; width: 100%; margin: 0; padding: 1.5rem; overflow: auto; }
-@media (max-width: 800px) {
-  .has-side { grid-template-columns: 1fr; grid-template-rows: auto minmax(0, 1fr); }
-  .has-side .side { flex-direction: row; flex-wrap: wrap; border-right: 0; border-bottom: 1px solid var(--border); }
-}
-
-h2 { margin-bottom: 0.75rem; }
-h3 { margin: 1rem 0 0.4rem; font-size: 1rem; }
 .row { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; margin: 0.6rem 0; }
 .row select, .row input[type="number"] { width: auto; }
 .row label { margin: 0; font-weight: 400; }
 
-textarea.mono, .mono { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 0.9rem; }
+textarea.mono, .mono { font-family: var(--mono); font-size: 0.9rem; }
 textarea { min-height: 160px; resize: vertical; }
 
 .hashrow { display: grid; grid-template-columns: 80px 1fr auto; gap: 0.5rem; align-items: center; margin-bottom: 0.4rem; }
 .hashrow code { word-break: break-all; font-size: 0.85rem; }
 
-#diffOut { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 0.9rem; padding: 0.5rem 0; }
+#diffOut { font-family: var(--mono); font-size: 0.9rem; padding: 0.5rem 0; }
 .diff-line { white-space: pre-wrap; word-break: break-word; padding: 0 0.5rem; }
 .diff-line.add { background: rgba(63, 185, 80, 0.14); }
 .diff-line.del { background: rgba(229, 72, 77, 0.14); }
