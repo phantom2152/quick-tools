@@ -23,7 +23,7 @@
         <button class="btn-ghost" data-tab="color">Color</button>
       </nav>
       <div class="content">
-        <section class="pane active" id="pane-length">
+        <section class="pane active" id="pane-length" data-unit-panel>
           <h2>Length</h2>
           <div class="convert-row">
             <div class="field">
@@ -32,12 +32,36 @@
             </div>
             <div class="field">
               <label for="length-from">From</label>
-              <select id="length-from"></select>
+              <select id="length-from">
+                <option value="1e-9" data-symbol="nm">Nanometre (nm)</option>
+                <option value="1e-6" data-symbol="µm">Micrometre (µm)</option>
+                <option value="1e-3" data-symbol="mm">Millimetre (mm)</option>
+                <option value="1e-2" data-symbol="cm">Centimetre (cm)</option>
+                <option value="1" data-symbol="m">Metre (m)</option>
+                <option value="1e3" data-symbol="km">Kilometre (km)</option>
+                <option value="0.0254" data-symbol="in">Inch (in)</option>
+                <option value="0.3048" data-symbol="ft" selected>Foot (ft)</option>
+                <option value="0.9144" data-symbol="yd">Yard (yd)</option>
+                <option value="1609.344" data-symbol="mi">Mile (mi)</option>
+                <option value="1852" data-symbol="nmi">Nautical mile (nmi)</option>
+              </select>
             </div>
             <button type="button" class="btn-ghost swap" id="length-swap" title="Swap units" aria-label="Swap units">⇄</button>
             <div class="field">
               <label for="length-to">To</label>
-              <select id="length-to"></select>
+              <select id="length-to">
+                <option value="1e-9" data-symbol="nm">Nanometre (nm)</option>
+                <option value="1e-6" data-symbol="µm">Micrometre (µm)</option>
+                <option value="1e-3" data-symbol="mm">Millimetre (mm)</option>
+                <option value="1e-2" data-symbol="cm">Centimetre (cm)</option>
+                <option value="1" data-symbol="m" selected>Metre (m)</option>
+                <option value="1e3" data-symbol="km">Kilometre (km)</option>
+                <option value="0.0254" data-symbol="in">Inch (in)</option>
+                <option value="0.3048" data-symbol="ft">Foot (ft)</option>
+                <option value="0.9144" data-symbol="yd">Yard (yd)</option>
+                <option value="1609.344" data-symbol="mi">Mile (mi)</option>
+                <option value="1852" data-symbol="nmi">Nautical mile (nmi)</option>
+              </select>
             </div>
           </div>
           <div class="result" id="length-result" aria-live="polite"></div>
@@ -98,7 +122,7 @@
           </table>
         </section>
 
-        <section class="pane" id="pane-weight">
+        <section class="pane" id="pane-weight" data-unit-panel>
           <h2>Weight</h2>
           <div class="convert-row">
             <div class="field">
@@ -107,12 +131,28 @@
             </div>
             <div class="field">
               <label for="weight-from">From</label>
-              <select id="weight-from"></select>
+              <select id="weight-from">
+                <option value="1e-6" data-symbol="mg">Milligram (mg)</option>
+                <option value="1e-3" data-symbol="g">Gram (g)</option>
+                <option value="1" data-symbol="kg">Kilogram (kg)</option>
+                <option value="1e3" data-symbol="t">Metric tonne (t)</option>
+                <option value="0.028349523125" data-symbol="oz">Ounce (oz)</option>
+                <option value="0.45359237" data-symbol="lb" selected>Pound (lb)</option>
+                <option value="6.35029318" data-symbol="st">Stone (st)</option>
+              </select>
             </div>
             <button type="button" class="btn-ghost swap" id="weight-swap" title="Swap units" aria-label="Swap units">⇄</button>
             <div class="field">
               <label for="weight-to">To</label>
-              <select id="weight-to"></select>
+              <select id="weight-to">
+                <option value="1e-6" data-symbol="mg">Milligram (mg)</option>
+                <option value="1e-3" data-symbol="g">Gram (g)</option>
+                <option value="1" data-symbol="kg" selected>Kilogram (kg)</option>
+                <option value="1e3" data-symbol="t">Metric tonne (t)</option>
+                <option value="0.028349523125" data-symbol="oz">Ounce (oz)</option>
+                <option value="0.45359237" data-symbol="lb">Pound (lb)</option>
+                <option value="6.35029318" data-symbol="st">Stone (st)</option>
+              </select>
             </div>
           </div>
           <div class="result" id="weight-result" aria-live="polite"></div>
@@ -123,7 +163,7 @@
           <table class="unit-table"><tbody id="weight-all"></tbody></table>
         </section>
 
-        <section class="pane" id="pane-temperature">
+        <section class="pane" id="pane-temperature" data-unit-panel>
           <h2>Temperature</h2>
           <div class="convert-row">
             <div class="field">
@@ -132,12 +172,20 @@
             </div>
             <div class="field">
               <label for="temperature-from">From</label>
-              <select id="temperature-from"></select>
+              <select id="temperature-from">
+                <option value="1" data-offset="273.15" data-symbol="°C" selected>Celsius (°C)</option>
+                <option value="0.5555555555555556" data-offset="255.3722222222222" data-symbol="°F">Fahrenheit (°F)</option>
+                <option value="1" data-symbol="K">Kelvin (K)</option>
+              </select>
             </div>
             <button type="button" class="btn-ghost swap" id="temperature-swap" title="Swap units" aria-label="Swap units">⇄</button>
             <div class="field">
               <label for="temperature-to">To</label>
-              <select id="temperature-to"></select>
+              <select id="temperature-to">
+                <option value="1" data-offset="273.15" data-symbol="°C">Celsius (°C)</option>
+                <option value="0.5555555555555556" data-offset="255.3722222222222" data-symbol="°F" selected>Fahrenheit (°F)</option>
+                <option value="1" data-symbol="K">Kelvin (K)</option>
+              </select>
             </div>
           </div>
           <div class="result" id="temperature-result" aria-live="polite"></div>

@@ -1,14 +1,32 @@
 import { copyWithFeedback } from "../../lib/dom";
-import {
-  convert,
-  formatNumber,
-  parseInput,
-  type Unit,
-  type UnitCategory,
-} from "./units";
 
-export function initUnitPanel(pane: HTMLElement, cat: UnitCategory) {
-  const id = cat.id;
+const NUMBER_RE = /^[+-]?(\d+\.?\d*|\.\d+)(e[+-]?\d+)?$/i;
+
+function parseInput(text: string): number | null {
+  const clean = text.trim().replace(/[,_\s]/g, "");
+  if (!clean) return null;
+  if (!NUMBER_RE.test(clean)) throw new Error("Enter a valid number, e.g. 12.5 or 1e3");
+  return Number(clean);
+}
+
+function formatNumber(n: number): string {
+  if (!Number.isFinite(n)) return String(n);
+  if (n === 0) return "0";
+  const abs = Math.abs(n);
+  if (abs >= 1e15 || abs < 1e-9)
+    return Number(n.toPrecision(12)).toExponential().replace("e+", "e");
+  return n.toLocaleString("en-US", { useGrouping: false, maximumSignificantDigits: 12 });
+}
+
+// <option value="factor" data-offset="offset?" data-symbol="sym">
+// base = v * factor + offset
+const offset = (o: HTMLOptionElement) => Number(o.dataset.offset ?? 0);
+const convert = (v: number, from: HTMLOptionElement, to: HTMLOptionElement) =>
+  (v * Number(from.value) + offset(from) - offset(to)) / Number(to.value);
+const chosen = (s: HTMLSelectElement) => s.selectedOptions[0];
+
+function initUnitPanel(pane: HTMLElement) {
+  const id = pane.id.replace(/^pane-/, "");
   const q = <T extends HTMLElement>(suffix: string) =>
     pane.querySelector<T>(`#${id}-${suffix}`)!;
   const valueEl = q<HTMLInputElement>("value");
@@ -17,16 +35,6 @@ export function initUnitPanel(pane: HTMLElement, cat: UnitCategory) {
   const resultEl = q("result");
   const copyBtn = q<HTMLButtonElement>("copy");
   const allEl = q("all");
-
-  const byId = new Map<string, Unit>(cat.units.map((u) => [u.id, u]));
-  const unit = (select: HTMLSelectElement) => byId.get(select.value)!;
-
-  for (const u of cat.units) {
-    fromEl.add(new Option(`${u.label} (${u.symbol})`, u.id));
-    toEl.add(new Option(`${u.label} (${u.symbol})`, u.id));
-  }
-  fromEl.value = cat.defaultFrom;
-  toEl.value = cat.defaultTo;
 
   let lastCopy = "";
 
@@ -48,19 +56,19 @@ export function initUnitPanel(pane: HTMLElement, cat: UnitCategory) {
     }
     if (value === null) return show("");
 
-    const from = unit(fromEl);
-    const to = unit(toEl);
+    const from = chosen(fromEl);
+    const to = chosen(toEl);
     lastCopy = formatNumber(convert(value, from, to));
     copyBtn.disabled = false;
-    show(`${formatNumber(value)} ${from.symbol} = ${lastCopy} ${to.symbol}`);
+    show(`${formatNumber(value)} ${from.dataset.symbol} = ${lastCopy} ${to.dataset.symbol}`);
 
-    for (const u of cat.units) {
+    for (const o of fromEl.options) {
       const row = document.createElement("tr");
       const name = document.createElement("td");
-      name.textContent = `${u.label} (${u.symbol})`;
+      name.textContent = o.text;
       const val = document.createElement("td");
       val.className = "num";
-      val.textContent = formatNumber(convert(value, from, u));
+      val.textContent = formatNumber(convert(value, from, o));
       row.append(name, val);
       allEl.append(row);
     }
@@ -70,10 +78,14 @@ export function initUnitPanel(pane: HTMLElement, cat: UnitCategory) {
   fromEl.addEventListener("change", update);
   toEl.addEventListener("change", update);
   q("swap").addEventListener("click", () => {
-    [fromEl.value, toEl.value] = [toEl.value, fromEl.value];
+    [fromEl.selectedIndex, toEl.selectedIndex] = [toEl.selectedIndex, fromEl.selectedIndex];
     update();
   });
   copyBtn.addEventListener("click", () => copyWithFeedback(copyBtn, lastCopy));
 
   update();
+}
+
+export function initUnitPanels() {
+  document.querySelectorAll<HTMLElement>("[data-unit-panel]").forEach(initUnitPanel);
 }
