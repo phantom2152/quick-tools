@@ -1,6 +1,5 @@
 import { copyWithFeedback } from "../../../lib/dom";
-import { FORMATS, type FormatId, type NumberFormat } from "./formats";
-import type { Ratio } from "./ratio";
+import { FORMATS, type FormatId, type NumberFormat, type Ratio } from "./formats";
 
 /** What gets copied: drops the "(1 1/2)" mixed-number hint and the trailing "…" marker. */
 const copyText = (s: string) => s.split("  (")[0].replace(/…/g, "");
@@ -34,14 +33,11 @@ export function initNumberPanel(pane: HTMLElement) {
     );
   }
 
-  for (const f of FORMATS) fromEl.add(new Option(f.label, f.id));
-  fromEl.value = "dec";
-
   const current = (): NumberFormat =>
     FORMATS.find((f) => f.id === fromEl.value)!;
 
   function syncPlaceholder() {
-    input.placeholder = current().placeholder;
+    input.placeholder = fromEl.selectedOptions[0].dataset.placeholder ?? "";
   }
 
   function update() {

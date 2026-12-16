@@ -82,7 +82,14 @@
             </div>
             <div class="field">
               <label for="number-from">Input as</label>
-              <select id="number-from"></select>
+              <select id="number-from">
+                <option value="dec" data-placeholder="e.g. 0.125 or 255" selected>Decimal</option>
+                <option value="bin" data-placeholder="e.g. 1010 0101">Binary</option>
+                <option value="hex" data-placeholder="e.g. FF or 0xff">Hexadecimal</option>
+                <option value="frac" data-placeholder="e.g. 3/4 or 1 1/2">Fraction</option>
+                <option value="perc" data-placeholder="e.g. 12.5 or 12.5%">Percent</option>
+                <option value="ppm" data-placeholder="e.g. 2500 or 2500 ppm">PPM</option>
+              </select>
             </div>
           </div>
           <div class="result" id="number-msg" aria-live="polite"></div>

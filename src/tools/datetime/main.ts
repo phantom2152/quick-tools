@@ -50,18 +50,11 @@ function updateTimestamp() {
 timestampInput.addEventListener("input", updateTimestamp);
 timestampZone.addEventListener("change", updateTimestamp);
 
-interface Pair { source: string; target: string }
 const presetButtons = [
   ...document.querySelectorAll<HTMLButtonElement>(
     "#presets [data-preset-source][data-preset-target]",
   ),
 ];
-const isPreset = (s: string, t: string) =>
-  presetButtons.some(
-    (btn) =>
-      btn.dataset.presetSource === s && btn.dataset.presetTarget === t,
-  );
-
 for (const btn of presetButtons) {
   btn.addEventListener("click", () => {
     sourceZone.value = btn.dataset.presetSource!;
@@ -71,64 +64,7 @@ for (const btn of presetButtons) {
   });
 }
 
-interface HistoryEntry extends Pair { value: string }
-const HISTORY_KEY = "datetime-history";
-const HISTORY_MAX = 3;
-
-function loadHistory(): HistoryEntry[] {
-  try {
-    const list = JSON.parse(localStorage.getItem(HISTORY_KEY) ?? "[]");
-    return Array.isArray(list) ? list.slice(0, HISTORY_MAX) : [];
-  } catch {
-    return [];
-  }
-}
-function saveHistory(list: HistoryEntry[]) {
-  try {
-    localStorage.setItem(HISTORY_KEY, JSON.stringify(list));
-  } catch {
-    /* storage unavailable, ignore */
-  }
-}
-
-function addToHistory(entry: HistoryEntry) {
-  if (isPreset(entry.source, entry.target)) return;
-  const rest = loadHistory().filter(
-    (h) => !(h.value === entry.value && h.source === entry.source && h.target === entry.target),
-  );
-  saveHistory([entry, ...rest].slice(0, HISTORY_MAX));
-  renderHistory();
-}
-
-function renderHistory() {
-  const list = loadHistory();
-  const ul = $("historyList");
-  ul.replaceChildren();
-  $("historyBox").classList.toggle("hidden", list.length === 0);
-
-  for (const h of list) {
-    const btn = document.createElement("button");
-    btn.type = "button";
-    btn.className = "btn-ghost";
-    btn.textContent = `${h.value.replace("T", " ")} · ${prettyZone(h.source)} → ${prettyZone(h.target)}`;
-    btn.addEventListener("click", () => {
-      dateTimeInput.value = h.value;
-      sourceZone.value = h.source;
-      targetZone.value = h.target;
-      runConversion(false);
-    });
-    const li = document.createElement("li");
-    li.append(btn);
-    ul.append(li);
-  }
-}
-
-$("clearHistory").addEventListener("click", () => {
-  saveHistory([]);
-  renderHistory();
-});
-
-function runConversion(save: boolean) {
+function runConversion() {
   try {
     const date = parseLocalDateTime(dateTimeInput.value, sourceZone.value);
     show(
@@ -138,9 +74,6 @@ function runConversion(save: boolean) {
         `UTC: ${date.toISOString()}\n` +
         `Unix timestamp (seconds): ${unixSeconds(date)}`,
     );
-    if (save) {
-      addToHistory({ value: dateTimeInput.value, source: sourceZone.value, target: targetZone.value });
-    }
   } catch (e) {
     show(convertResult, (e as Error).message, true);
   }
@@ -148,7 +81,7 @@ function runConversion(save: boolean) {
 
 $("convertForm").addEventListener("submit", (e) => {
   e.preventDefault();
-  runConversion(true);
+  runConversion();
 });
 
 for (const el of [dateTimeInput, sourceZone, targetZone]) {
@@ -156,4 +89,3 @@ for (const el of [dateTimeInput, sourceZone, targetZone]) {
   el.addEventListener("change", () => show(convertResult, ""));
 }
 
-renderHistory();
