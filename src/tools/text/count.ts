@@ -1,4 +1,4 @@
-import { $ } from "../../../lib/dom";
+import { $ } from "../../lib/dom";
 
 export function initCount() {
   const input = $<HTMLTextAreaElement>("countIn");

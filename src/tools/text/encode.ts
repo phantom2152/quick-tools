@@ -1,6 +1,6 @@
-import { $ } from "../../../lib/dom";
-import { setMsg } from "../util";
-import { b64decodeToText, b64encodeText } from "../logic/base64";
+import { $ } from "../../lib/dom";
+import { setMsg } from "./util";
+import { b64decodeToText, b64encodeText } from "./base64";
 
 export function initEncode() {
   const input = $<HTMLTextAreaElement>("encIn");

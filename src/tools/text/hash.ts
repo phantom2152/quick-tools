@@ -1,6 +1,6 @@
-import { $ } from "../../../lib/dom";
-import { md5 } from "../logic/md5";
-import { setMsg } from "../util";
+import { $, copyWithFeedback } from "../../lib/dom";
+import { md5 } from "./md5";
+import { setMsg } from "./util";
 
 async function sha(name: string, bytes: Uint8Array): Promise<string> {
   const copy = new Uint8Array(bytes);
@@ -26,15 +26,7 @@ export function initHash() {
   for (const row of rows.values()) {
     const value = row.querySelector<HTMLElement>("[data-hash-value]")!;
     const button = row.querySelector<HTMLButtonElement>("[data-hash-copy]")!;
-    button.addEventListener("click", async () => {
-      try {
-        await navigator.clipboard.writeText(value.textContent ?? "");
-        button.textContent = "Copied!";
-      } catch {
-        button.textContent = "Failed";
-      }
-      setTimeout(() => (button.textContent = "Copy"), 1500);
-    });
+    button.addEventListener("click", () => copyWithFeedback(button, value.textContent ?? ""));
   }
 
   const runHash = async () => {

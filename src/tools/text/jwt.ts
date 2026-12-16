@@ -1,6 +1,6 @@
-import { $ } from "../../../lib/dom";
-import { setMsg } from "../util";
-import { b64decodeToText } from "../logic/base64";
+import { $ } from "../../lib/dom";
+import { setMsg } from "./util";
+import { b64decodeToText } from "./base64";
 
 export function initJwt() {
   const input = $<HTMLTextAreaElement>("jwtIn");

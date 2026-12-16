@@ -1,4 +1,4 @@
-import { $ } from "../../../lib/dom";
+import { $ } from "../../lib/dom";
 
 export function initUuid() {
   const count = $<HTMLInputElement>("uuidCount");
