@@ -1,7 +1,7 @@
 import { $ } from "../../lib/dom";
 import { setMsg } from "./util";
 
-export function parseCsv(text: string, delim: string): string[][] {
+function parseCsv(text: string, delim: string): string[][] {
   const rows: string[][] = [];
   let row: string[] = [];
   let field = "";
@@ -28,7 +28,7 @@ export function parseCsv(text: string, delim: string): string[][] {
   return rows.filter((r) => !(r.length === 1 && r[0] === ""));
 }
 
-export function toCsv(arr: Record<string, unknown>[], delim: string): string {
+function toCsv(arr: Record<string, unknown>[], delim: string): string {
   const esc = (v: unknown): string => {
     if (v === null || v === undefined) return "";
     const s = typeof v === "object" ? JSON.stringify(v) : String(v);

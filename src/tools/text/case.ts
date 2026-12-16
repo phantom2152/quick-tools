@@ -1,6 +1,6 @@
 import { $ } from "../../lib/dom";
 
-export function words(s: string): string[] {
+function words(s: string): string[] {
   return s
     .replace(/([\p{Ll}\p{N}])(\p{Lu})/gu, "$1 $2")
     .replace(/(\p{Lu}+)(\p{Lu}\p{Ll})/gu, "$1 $2")
@@ -8,9 +8,9 @@ export function words(s: string): string[] {
     .filter(Boolean);
 }
 
-export const cap = (w: string) => w.charAt(0).toUpperCase() + w.slice(1).toLowerCase();
+const cap = (w: string) => w.charAt(0).toUpperCase() + w.slice(1).toLowerCase();
 
-export const CASES: Record<string, (s: string) => string> = {
+const CASES: Record<string, (s: string) => string> = {
   upper: (s) => s.toUpperCase(),
   lower: (s) => s.toLowerCase(),
   title: (s) =>

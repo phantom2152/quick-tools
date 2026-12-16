@@ -23,7 +23,7 @@ export function initLines() {
 const cmp = (ci: boolean) => (a: string, b: string) =>
   ci ? a.localeCompare(b, undefined, { sensitivity: "base" }) : a < b ? -1 : a > b ? 1 : 0;
 
-export const LINE_OPS: Record<string, (l: string[], ci: boolean) => string[]> = {
+const LINE_OPS: Record<string, (l: string[], ci: boolean) => string[]> = {
   "sort-asc": (l, ci) => [...l].sort(cmp(ci)),
   "sort-desc": (l, ci) => [...l].sort(cmp(ci)).reverse(),
   "sort-num": (l) => [...l].sort((a, b) => parseFloat(a) - parseFloat(b) || 0),

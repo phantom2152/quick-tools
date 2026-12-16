@@ -20,7 +20,7 @@
     </header>
     <main class="workspace fill">
       <div class="content fill">
-        <section class="pane fill active" id="pane-generate">
+        <section class="pane fill active" id="pane-generate" data-state="empty">
           <div class="split">
             <div class="panel">
               <div class="panel-head"><strong>Input</strong></div>
@@ -28,7 +28,7 @@
                 <div class="field grow" style="margin-top: 0">
                   <label for="qrText">Text or URL</label>
                   <textarea id="qrText" placeholder="Enter text or a URL..."></textarea>
-                  <p id="qrError" class="error hidden"></p>
+                  <p id="qrError" class="error"></p>
                 </div>
                 <div class="field">
                   <label for="qrLevel">Error correction</label>
@@ -52,26 +52,26 @@
               </div>
               <div class="panel-body center">
                 <p id="qrPlaceholder">Your QR code will appear here</p>
-                <img id="qrPreview" class="hidden" alt="Generated QR code" />
+                <img id="qrPreview" alt="Generated QR code" />
               </div>
             </div>
           </div>
         </section>
 
-        <section class="pane fill" id="pane-read">
+        <section class="pane fill" id="pane-read" data-state="empty">
           <div class="upload-area" id="rdUpload" role="button" tabindex="0">
             <p>Click to choose an image, or drag &amp; drop one here</p>
             <p class="hint">You can also paste from the clipboard (Ctrl/Cmd+V)</p>
             <input type="file" id="rdUploader" accept="image/*" />
           </div>
 
-          <div id="rdMain" class="split hidden">
+          <div id="rdMain" class="split">
             <div class="panel">
               <div class="panel-head">
                 <p id="rdStatus" class="hint"></p>
                 <div class="actions">
                   <button id="rdCopy">Copy text</button>
-                  <a id="rdOpen" class="btn hidden" target="_blank" rel="noopener noreferrer">Open link</a>
+                  <a id="rdOpen" class="btn" target="_blank" rel="noopener noreferrer">Open link</a>
                   <button id="rdReset" class="btn-ghost">Scan another</button>
                 </div>
               </div>

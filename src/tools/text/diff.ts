@@ -1,9 +1,9 @@
 import { $ } from "../../lib/dom";
 import { setMsg } from "./util";
 
-export type Op<T> = { t: " " | "+" | "-"; v: T; w?: T };
+type Op<T> = { t: " " | "+" | "-"; v: T; w?: T };
 
-export function diffSeq<T>(
+function diffSeq<T>(
   a: T[],
   b: T[],
   eq: (x: T, y: T) => boolean = (x, y) => x === y,
@@ -28,11 +28,11 @@ export function diffSeq<T>(
   return out;
 }
 
-export const tokenize = (s: string): string[] =>
+const tokenize = (s: string): string[] =>
   s.match(/\s+|[\p{L}\p{N}_]+|[^\p{L}\p{N}_\s]/gu) ?? [];
 
-export type Seg = { text: string; changed: boolean };
-export type Row = { t: " " | "+" | "-"; segs: Seg[] };
+type Seg = { text: string; changed: boolean };
+type Row = { t: " " | "+" | "-"; segs: Seg[] };
 type Norm = (s: string) => string;
 
 function inline(x: string, y: string, norm: Norm): [Seg[], Seg[]] | null {
@@ -55,7 +55,7 @@ function inline(x: string, y: string, norm: Norm): [Seg[], Seg[]] | null {
   return [left, right];
 }
 
-export function diffLines(a: string[], b: string[], norm: Norm): Row[] | null {
+function diffLines(a: string[], b: string[], norm: Norm): Row[] | null {
   const ops = diffSeq(a, b, (x, y) => norm(x) === norm(y));
   if (!ops) return null;
   const whole = (t: Row["t"], s: string): Row => ({ t, segs: [{ text: s, changed: false }] });

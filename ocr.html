@@ -15,14 +15,14 @@
       <strong class="title">OCR Text Extractor</strong>
     </header>
     <main class="workspace fill">
-      <div class="content fill wide">
+      <div id="ocrWorkspace" class="content fill wide" data-state="empty">
         <div class="upload-area" id="ocrUpload" role="button" tabindex="0">
           <p>Click to choose an image, or drag &amp; drop one here</p>
           <p class="hint">You can also paste from the clipboard (Ctrl/Cmd+V)</p>
           <input type="file" id="ocrUploader" accept="image/*" />
         </div>
 
-        <div id="ocrMain" class="split hidden">
+        <div id="ocrMain" class="split">
           <div class="panel">
             <div class="panel-head">
               <p id="ocrStatus" class="hint"></p>

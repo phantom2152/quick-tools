@@ -10,10 +10,10 @@ import {
 } from "./render";
 
 export function initGenerate() {
+  const pane = $("pane-generate");
   const qrText = $<HTMLTextAreaElement>("qrText");
   const qrLevel = $<HTMLSelectElement>("qrLevel");
   const qrError = $("qrError");
-  const qrPlaceholder = $("qrPlaceholder");
   const qrPreview = $<HTMLImageElement>("qrPreview");
   const qrDownloadSvg = $<HTMLButtonElement>("qrDownloadSvg");
   const qrDownloadPng = $<HTMLButtonElement>("qrDownloadPng");
@@ -22,36 +22,26 @@ export function initGenerate() {
 
   function update() {
     const text = qrText.value.trim();
+    let state: "empty" | "done" | "error";
     if (!text) {
       current = null;
-      qrPlaceholder.classList.remove("hidden");
-      qrPreview.classList.add("hidden");
-      qrDownloadSvg.disabled = true;
-      qrDownloadPng.disabled = true;
+      state = "empty";
       qrError.textContent = "";
-      qrError.classList.add("hidden");
-      return;
+    } else {
+      try {
+        const code = makeMatrix(text, qrLevel.value as Level);
+        current = code;
+        qrPreview.src = svgDataUrl(toSvg(code));
+        qrError.textContent = "";
+        state = "done";
+      } catch {
+        current = null;
+        qrError.textContent = "Too much text for a QR code. Shorten it.";
+        state = "error";
+      }
     }
-
-    try {
-      const code = makeMatrix(text, qrLevel.value as Level);
-      current = code;
-      qrPreview.src = svgDataUrl(toSvg(code));
-      qrPlaceholder.classList.add("hidden");
-      qrPreview.classList.remove("hidden");
-      qrDownloadSvg.disabled = false;
-      qrDownloadPng.disabled = false;
-      qrError.textContent = "";
-      qrError.classList.add("hidden");
-    } catch {
-      current = null;
-      qrError.textContent = "Too much text for a QR code. Shorten it.";
-      qrError.classList.remove("hidden");
-      qrPlaceholder.classList.remove("hidden");
-      qrPreview.classList.add("hidden");
-      qrDownloadSvg.disabled = true;
-      qrDownloadPng.disabled = true;
-    }
+    pane.dataset.state = state;
+    qrDownloadSvg.disabled = qrDownloadPng.disabled = state !== "done";
   }
 
   qrText.addEventListener("input", update);

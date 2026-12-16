@@ -6,3 +6,11 @@
 
 #rdPreview { width: 100%; height: 100%; object-fit: contain; display: block; }
 #rdResult { word-break: break-all; }
+
+#pane-read[data-state="empty"] #rdMain { display: none; }
+#pane-read:not([data-state="empty"]) #rdUpload { display: none; }
+#rdOpen:not([href]) { display: none; }
+
+#pane-generate[data-state="done"] #qrPlaceholder { display: none; }
+#pane-generate:not([data-state="done"]) #qrPreview { display: none; }
+#pane-generate:not([data-state="error"]) #qrError { display: none; }

@@ -5,7 +5,7 @@ import { recognize } from "./ocr";
 
 const ocrUpload = $("ocrUpload");
 const ocrUploader = $<HTMLInputElement>("ocrUploader");
-const ocrMain = $("ocrMain");
+const ocrWorkspace = $("ocrWorkspace");
 const ocrPreview = $<HTMLImageElement>("ocrPreview");
 const ocrProgress = $<HTMLProgressElement>("ocrProgress");
 const ocrStatus = $("ocrStatus");
@@ -22,18 +22,16 @@ function setStatus(text: string, kind = "") {
 }
 
 async function handleFile(file: File) {
+  const thisRun = ++run;
+  ocrWorkspace.dataset.state = "loading";
+
   if (objectUrl) URL.revokeObjectURL(objectUrl);
   objectUrl = URL.createObjectURL(file);
   ocrPreview.src = objectUrl;
 
-  ocrUpload.classList.add("hidden");
-  ocrMain.classList.remove("hidden");
   ocrResult.textContent = "";
-  ocrProgress.hidden = false;
   ocrProgress.value = 0;
   setStatus("Loading OCR engine...");
-
-  const thisRun = ++run;
 
   try {
     const text = await recognize(file, (pct, status) => {
@@ -43,13 +41,13 @@ async function handleFile(file: File) {
     });
     if (thisRun !== run) return;
     ocrResult.textContent = text || "No text detected.";
-    ocrProgress.hidden = true;
     setStatus("Done", "ok");
+    ocrWorkspace.dataset.state = "done";
   } catch (error) {
     if (thisRun !== run) return;
     ocrResult.textContent = "Error: " + (error instanceof Error ? error.message : String(error));
-    ocrProgress.hidden = true;
     setStatus("", "error");
+    ocrWorkspace.dataset.state = "error";
   }
 }
 
@@ -70,10 +68,8 @@ ocrReset.addEventListener("click", () => {
   ocrUploader.value = "";
   ocrPreview.removeAttribute("src");
   ocrProgress.value = 0;
-  ocrProgress.hidden = false;
   ocrStatus.textContent = "";
   ocrStatus.className = "hint";
   ocrResult.textContent = "";
-  ocrMain.classList.add("hidden");
-  ocrUpload.classList.remove("hidden");
+  ocrWorkspace.dataset.state = "empty";
 });

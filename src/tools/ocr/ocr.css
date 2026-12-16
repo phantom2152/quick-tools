@@ -1,2 +1,5 @@
 #ocrPreview { width: 100%; height: 100%; object-fit: contain; display: block; }
 #ocrResult { min-height: 0; }
+#ocrWorkspace[data-state="empty"] #ocrMain { display: none; }
+#ocrWorkspace:not([data-state="empty"]) #ocrUpload { display: none; }
+#ocrWorkspace:not([data-state="loading"]) #ocrProgress { display: none; }

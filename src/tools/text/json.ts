@@ -32,7 +32,7 @@ export function initJson() {
   });
 }
 
-export function jsonErrorInfo(text: string, e: unknown): string {
+function jsonErrorInfo(text: string, e: unknown): string {
   const msg = (e as Error).message;
   const m = /position (\d+)/.exec(msg);
   if (!m) return msg;
@@ -40,14 +40,14 @@ export function jsonErrorInfo(text: string, e: unknown): string {
   return `${msg} (line ${lines.length}, column ${lines[lines.length - 1].length + 1})`;
 }
 
-export const hasBigNumbers = (text: string) => /(?<![\w."])-?\d{16,}(?![\w."])/.test(text);
+const hasBigNumbers = (text: string) => /(?<![\w."])-?\d{16,}(?![\w."])/.test(text);
 
-export function parseMaybeStringified(text: string): unknown {
+function parseMaybeStringified(text: string): unknown {
   const v: unknown = JSON.parse(text);
   return typeof v === "string" ? JSON.parse(v) : v;
 }
 
-export function sortKeys(value: unknown): unknown {
+function sortKeys(value: unknown): unknown {
   if (Array.isArray(value)) return value.map(sortKeys);
   if (value !== null && typeof value === "object")
     return Object.fromEntries(
@@ -58,7 +58,7 @@ export function sortKeys(value: unknown): unknown {
   return value;
 }
 
-export function toYaml(v: unknown, ind = 0): string {
+function toYaml(v: unknown, ind = 0): string {
   const isColl = (x: unknown): x is Record<string, unknown> | unknown[] =>
     x !== null && typeof x === "object";
   const isEmpty = (x: Record<string, unknown> | unknown[]) =>

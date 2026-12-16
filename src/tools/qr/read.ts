@@ -5,7 +5,7 @@ import { copyWithFeedback } from "../../lib/dom";
 export function initRead() {
   const rdUpload = $("rdUpload");
   const rdUploader = $<HTMLInputElement>("rdUploader");
-  const rdMain = $("rdMain");
+  const paneRead = $("pane-read");
   const rdPreview = $<HTMLImageElement>("rdPreview");
   const rdStatus = $("rdStatus");
   const rdResult = $("rdResult");
@@ -17,22 +17,20 @@ export function initRead() {
   let run = 0;
 
   function clearOpenLink() {
-    rdOpen.classList.add("hidden");
     rdOpen.removeAttribute("href");
   }
 
   function handleFile(file: File) {
+    const thisRun = ++run;
+    paneRead.dataset.state = "loading";
+
     if (objectUrl) URL.revokeObjectURL(objectUrl);
     objectUrl = URL.createObjectURL(file);
     rdPreview.src = objectUrl;
-    rdUpload.classList.add("hidden");
-    rdMain.classList.remove("hidden");
     rdStatus.textContent = "Scanning...";
     rdStatus.className = "hint";
     rdResult.textContent = "";
     clearOpenLink();
-
-    const thisRun = ++run;
 
     void (async () => {
       try {
@@ -45,15 +43,17 @@ export function initRead() {
 
         if (/^https?:\/\//i.test(res.data)) {
           rdOpen.href = res.data;
-          rdOpen.classList.remove("hidden");
         } else {
           clearOpenLink();
         }
+        if (thisRun !== run) return;
+        paneRead.dataset.state = "done";
       } catch {
         if (thisRun !== run) return;
         rdResult.textContent = "No QR code found in this image.";
         rdStatus.textContent = "";
         rdStatus.className = "error";
+        paneRead.dataset.state = "error";
       }
     })();
   }
@@ -77,7 +77,6 @@ export function initRead() {
     rdStatus.textContent = "";
     rdStatus.className = "hint";
     clearOpenLink();
-    rdMain.classList.add("hidden");
-    rdUpload.classList.remove("hidden");
+    paneRead.dataset.state = "empty";
   });
 }
