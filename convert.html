@@ -5,6 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Converter</title>
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="stylesheet" href="/src/styles/base.css" />
+    <link rel="stylesheet" href="/src/styles/components.css" />
+    <link rel="stylesheet" href="/src/tools/convert/convert.css" />
   </head>
   <body class="app">
     <header class="bar">
@@ -13,14 +16,14 @@
     </header>
     <main class="workspace has-side">
       <nav class="side">
-        <button class="btn-ghost" data-tab="length">Length</button>
+        <button class="btn-ghost active" data-tab="length">Length</button>
         <button class="btn-ghost" data-tab="number">Number</button>
         <button class="btn-ghost" data-tab="weight">Weight</button>
         <button class="btn-ghost" data-tab="temperature">Temperature</button>
         <button class="btn-ghost" data-tab="color">Color</button>
       </nav>
       <div class="content">
-        <section class="pane" id="pane-length">
+        <section class="pane active" id="pane-length">
           <h2>Length</h2>
           <div class="convert-row">
             <div class="field">

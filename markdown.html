@@ -5,13 +5,16 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Markdown Preview</title>
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="stylesheet" href="/src/styles/base.css" />
+    <link rel="stylesheet" href="/src/styles/components.css" />
+    <link rel="stylesheet" href="/src/tools/markdown/markdown.css" />
   </head>
   <body class="app">
     <header class="bar">
       <a href="/" class="back" title="Back to Home">←</a>
       <strong class="title">Markdown Preview</strong>
       <div class="tabs">
-        <button class="btn-ghost" data-tab="edit">Edit</button>
+        <button class="btn-ghost active" data-tab="edit">Edit</button>
         <button class="btn-ghost" data-tab="preview">Preview</button>
       </div>
       <span class="spacer"></span>
@@ -21,7 +24,7 @@
     </header>
 
     <main class="workspace">
-      <section class="pane" id="pane-edit">
+      <section class="pane active" id="pane-edit">
         <textarea id="mdInput" spellcheck="false" placeholder="# Write markdown here"></textarea>
       </section>
       <section class="pane" id="pane-preview">

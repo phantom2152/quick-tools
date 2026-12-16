@@ -5,6 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Text &amp; Data Tools</title>
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="stylesheet" href="/src/styles/base.css" />
+    <link rel="stylesheet" href="/src/styles/components.css" />
+    <link rel="stylesheet" href="/src/tools/text/text.css" />
   </head>
   <body class="app">
     <header class="bar">
@@ -13,7 +16,7 @@
     </header>
     <main class="workspace has-side">
         <nav class="side">
-          <button class="btn-ghost" data-tab="json">JSON</button>
+          <button class="btn-ghost active" data-tab="json">JSON</button>
           <button class="btn-ghost" data-tab="csv">JSON ⇄ CSV</button>
           <button class="btn-ghost" data-tab="diff">Diff</button>
           <button class="btn-ghost" data-tab="encode">Base64 / URL</button>
@@ -26,7 +29,7 @@
           <button class="btn-ghost" data-tab="escape">Escape</button>
         </nav>
         <div class="content">
-          <section class="pane" id="pane-json">
+          <section class="pane active" id="pane-json">
             <h2>JSON</h2>
             <div class="field"><label for="jsonIn">Input</label><textarea id="jsonIn" class="mono"></textarea></div>
             <div class="actions">

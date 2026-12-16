@@ -1,6 +1,3 @@
-import "../../styles/base.css";
-import "../../styles/components.css";
-import "./text.css";
 import { initTabs } from "../../lib/tabs";
 import { bindCopy } from "./util";
 import { initJson } from "./tools/json";

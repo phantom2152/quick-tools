@@ -1,6 +1,3 @@
-import "../../styles/base.css";
-import "../../styles/components.css";
-import "./datetime.css";
 import { $ } from "../../lib/dom";
 import { initTabs } from "../../lib/tabs";
 import {

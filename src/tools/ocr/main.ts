@@ -1,6 +1,3 @@
-import "../../styles/base.css";
-import "../../styles/components.css";
-import "./ocr.css";
 import { $ } from "../../lib/dom";
 import { copyWithFeedback } from "../../lib/dom";
 import { initDropzone } from "../../lib/dropzone";

@@ -5,19 +5,22 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>QR Code Tools</title>
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="stylesheet" href="/src/styles/base.css" />
+    <link rel="stylesheet" href="/src/styles/components.css" />
+    <link rel="stylesheet" href="/src/tools/qr/qr.css" />
   </head>
   <body class="app">
     <header class="bar">
       <a href="/" class="back" title="Back to Home">←</a>
       <strong class="title">QR Code Tools</strong>
       <div class="tabs">
-        <button class="btn-ghost" data-tab="generate">Generate</button>
+        <button class="btn-ghost active" data-tab="generate">Generate</button>
         <button class="btn-ghost" data-tab="read">Read</button>
       </div>
     </header>
     <main class="workspace fill">
       <div class="content fill">
-        <section class="pane fill" id="pane-generate">
+        <section class="pane fill active" id="pane-generate">
           <div class="split">
             <div class="panel">
               <div class="panel-head"><strong>Input</strong></div>

@@ -1,6 +1,3 @@
-import "../../styles/base.css";
-import "../../styles/components.css";
-import "./markdown.css";
 import { $ } from "../../lib/dom";
 import { copyWithFeedback } from "../../lib/dom";
 import { downloadBlob } from "../../lib/download";
