@@ -1,4 +1,4 @@
-import { $ } from "../../lib/dom";
+import { $, copyWithFeedback } from "../../lib/dom";
 import { downloadBlob } from "../../lib/download";
 import {
   makeMatrix,
@@ -17,6 +17,7 @@ export function initGenerate() {
   const qrPreview = $<HTMLImageElement>("qrPreview");
   const qrDownloadSvg = $<HTMLButtonElement>("qrDownloadSvg");
   const qrDownloadPng = $<HTMLButtonElement>("qrDownloadPng");
+  const qrCopy = $<HTMLButtonElement>("qrCopy");
 
   let current: Matrix | null = null;
 
@@ -41,7 +42,7 @@ export function initGenerate() {
       }
     }
     pane.dataset.state = state;
-    qrDownloadSvg.disabled = qrDownloadPng.disabled = state !== "done";
+    qrDownloadSvg.disabled = qrDownloadPng.disabled = qrCopy.disabled = state !== "done";
   }
 
   qrText.addEventListener("input", update);
@@ -60,6 +61,18 @@ export function initGenerate() {
     toCanvas(current).toBlob((blob) => {
       if (blob) downloadBlob(blob, "qr-code.png");
     });
+  });
+
+  qrCopy.addEventListener("click", () => {
+    if (!current) return;
+    const code = current;
+    const blob = new Promise<Blob>((resolve, reject) => {
+      toCanvas(code).toBlob((result) => {
+        if (result) resolve(result);
+        else reject(new Error("Failed to create PNG image"));
+      }, "image/png");
+    });
+    void copyWithFeedback(qrCopy, blob);
   });
 
   update();

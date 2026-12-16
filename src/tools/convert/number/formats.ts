@@ -143,6 +143,7 @@ export interface NumberFormat {
   format: (r: Ratio) => string | null;
 }
 
+// ids must match the <option> values of #number-from in convert.html
 export const FORMATS: NumberFormat[] = [
   {
     id: "dec",

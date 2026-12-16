@@ -4,10 +4,19 @@ export function $<T extends HTMLElement = HTMLElement>(id: string): T {
   return el as T;
 }
 
-export async function copyWithFeedback(btn: HTMLButtonElement, text: string) {
+export async function copyWithFeedback(
+  btn: HTMLButtonElement,
+  text: string | Promise<Blob>,
+) {
   const label = btn.textContent;
   try {
-    await navigator.clipboard.writeText(text);
+    if (typeof text === "string") {
+      await navigator.clipboard.writeText(text);
+    } else {
+      await navigator.clipboard.write([
+        new ClipboardItem({ "image/png": text }),
+      ]);
+    }
     btn.textContent = "Copied!";
   } catch {
     btn.textContent = "Copy failed";
