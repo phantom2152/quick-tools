@@ -59,7 +59,40 @@
             </div>
           </div>
           <div class="result" id="number-msg" aria-live="polite"></div>
-          <table class="fmt-table"><tbody id="number-rows"></tbody></table>
+          <table class="fmt-table hidden" id="number-table">
+            <tbody id="number-rows">
+              <tr data-format-row="dec">
+                <th scope="row">Decimal</th>
+                <td class="fmt-value" data-format-value></td>
+                <td><button type="button" class="btn-ghost hidden" data-format-copy>Copy</button></td>
+              </tr>
+              <tr data-format-row="bin">
+                <th scope="row">Binary</th>
+                <td class="fmt-value" data-format-value></td>
+                <td><button type="button" class="btn-ghost hidden" data-format-copy>Copy</button></td>
+              </tr>
+              <tr data-format-row="hex">
+                <th scope="row">Hexadecimal</th>
+                <td class="fmt-value" data-format-value></td>
+                <td><button type="button" class="btn-ghost hidden" data-format-copy>Copy</button></td>
+              </tr>
+              <tr data-format-row="frac">
+                <th scope="row">Fraction</th>
+                <td class="fmt-value" data-format-value></td>
+                <td><button type="button" class="btn-ghost hidden" data-format-copy>Copy</button></td>
+              </tr>
+              <tr data-format-row="perc">
+                <th scope="row">Percent</th>
+                <td class="fmt-value" data-format-value></td>
+                <td><button type="button" class="btn-ghost hidden" data-format-copy>Copy</button></td>
+              </tr>
+              <tr data-format-row="ppm">
+                <th scope="row">PPM</th>
+                <td class="fmt-value" data-format-value></td>
+                <td><button type="button" class="btn-ghost hidden" data-format-copy>Copy</button></td>
+              </tr>
+            </tbody>
+          </table>
         </section>
 
         <section class="pane" id="pane-weight">

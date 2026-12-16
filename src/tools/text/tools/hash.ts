@@ -15,10 +15,34 @@ export function initHash() {
   const pick = $<HTMLButtonElement>("hashPick");
   const upper = $<HTMLInputElement>("hashUpper");
   const msg = $("hashMsg");
+  const rows = new Map<string, HTMLDivElement>(
+    [...out.querySelectorAll<HTMLDivElement>("[data-hash-algorithm]")].map(
+      (row) => [row.dataset.hashAlgorithm!, row] as const,
+    ),
+  );
   let hashBytes = new Uint8Array(0);
+  let runId = 0;
+
+  for (const row of rows.values()) {
+    const value = row.querySelector<HTMLElement>("[data-hash-value]")!;
+    const button = row.querySelector<HTMLButtonElement>("[data-hash-copy]")!;
+    button.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(value.textContent ?? "");
+        button.textContent = "Copied!";
+      } catch {
+        button.textContent = "Failed";
+      }
+      setTimeout(() => (button.textContent = "Copy"), 1500);
+    });
+  }
 
   const runHash = async () => {
-    out.textContent = "";
+    const currentRun = ++runId;
+    for (const row of rows.values()) {
+      row.querySelector<HTMLElement>("[data-hash-value]")!.textContent = "";
+      row.querySelector<HTMLButtonElement>("[data-hash-copy]")!.disabled = true;
+    }
     const subtleOk = !!(window.crypto && crypto.subtle);
     setMsg(msg, subtleOk ? "" : "SHA needs a secure context (https:// or localhost). MD5 still works.", subtleOk ? undefined : "error");
     const algos: [string, string | null][] = [
@@ -34,27 +58,11 @@ export function initHash() {
       } catch {
         val = "error";
       }
+      if (currentRun !== runId) return;
       if (upper.checked) val = val.toUpperCase();
-      const row = document.createElement("div");
-      row.className = "hashrow";
-      const l = document.createElement("strong");
-      l.textContent = label;
-      const c = document.createElement("code");
-      c.textContent = val;
-      const b = document.createElement("button");
-      b.className = "btn-ghost";
-      b.textContent = "Copy";
-      b.addEventListener("click", async () => {
-        try {
-          await navigator.clipboard.writeText(val);
-          b.textContent = "Copied!";
-        } catch {
-          b.textContent = "Failed";
-        }
-        setTimeout(() => (b.textContent = "Copy"), 1500);
-      });
-      row.append(l, c, b);
-      out.append(row);
+      const row = rows.get(label)!;
+      row.querySelector<HTMLElement>("[data-hash-value]")!.textContent = val;
+      row.querySelector<HTMLButtonElement>("[data-hash-copy]")!.disabled = false;
     }
   };
 

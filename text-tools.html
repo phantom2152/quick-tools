@@ -98,7 +98,28 @@
               <label><input type="checkbox" id="hashUpper" /> Uppercase</label>
             </div>
             <p id="hashMsg" class="hint"></p>
-            <div id="hashOut"></div>
+            <div id="hashOut">
+              <div class="hashrow" data-hash-algorithm="MD5">
+                <strong>MD5</strong><code data-hash-value></code>
+                <button type="button" class="btn-ghost" data-hash-copy disabled>Copy</button>
+              </div>
+              <div class="hashrow" data-hash-algorithm="SHA-1">
+                <strong>SHA-1</strong><code data-hash-value></code>
+                <button type="button" class="btn-ghost" data-hash-copy disabled>Copy</button>
+              </div>
+              <div class="hashrow" data-hash-algorithm="SHA-256">
+                <strong>SHA-256</strong><code data-hash-value></code>
+                <button type="button" class="btn-ghost" data-hash-copy disabled>Copy</button>
+              </div>
+              <div class="hashrow" data-hash-algorithm="SHA-384">
+                <strong>SHA-384</strong><code data-hash-value></code>
+                <button type="button" class="btn-ghost" data-hash-copy disabled>Copy</button>
+              </div>
+              <div class="hashrow" data-hash-algorithm="SHA-512">
+                <strong>SHA-512</strong><code data-hash-value></code>
+                <button type="button" class="btn-ghost" data-hash-copy disabled>Copy</button>
+              </div>
+            </div>
           </section>
 
           <section class="pane" id="pane-uuid">
@@ -146,6 +167,14 @@
             </div>
             <label class="row"><input type="checkbox" id="linesCi" /> Ignore case</label>
             <div id="linesBtns" class="actions">
+              <button type="button" class="btn-ghost" data-line-op="Sort A→Z">Sort A→Z</button>
+              <button type="button" class="btn-ghost" data-line-op="Sort Z→A">Sort Z→A</button>
+              <button type="button" class="btn-ghost" data-line-op="Sort numeric">Sort numeric</button>
+              <button type="button" class="btn-ghost" data-line-op="Remove duplicates">Remove duplicates</button>
+              <button type="button" class="btn-ghost" data-line-op="Reverse">Reverse</button>
+              <button type="button" class="btn-ghost" data-line-op="Trim each line">Trim each line</button>
+              <button type="button" class="btn-ghost" data-line-op="Remove empty lines">Remove empty lines</button>
+              <button type="button" class="btn-ghost" data-line-op="Number lines">Number lines</button>
               <button class="btn-ghost" data-copy="linesOut">Copy output</button>
             </div>
             <p id="linesMsg" class="hint"></p>

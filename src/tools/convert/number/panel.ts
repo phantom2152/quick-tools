@@ -1,5 +1,5 @@
 import { copyWithFeedback } from "../../../lib/dom";
-import { FORMATS, type NumberFormat } from "./formats";
+import { FORMATS, type FormatId, type NumberFormat } from "./formats";
 import type { Ratio } from "./ratio";
 
 /** What gets copied: drops the "(1 1/2)" mixed-number hint and the trailing "…" marker. */
@@ -12,7 +12,27 @@ export function initNumberPanel(pane: HTMLElement) {
   const input = q<HTMLInputElement>("input");
   const fromEl = q<HTMLSelectElement>("from");
   const msg = q("msg");
-  const rows = q("rows");
+  const table = q<HTMLTableElement>("table");
+  const rows = new Map<
+    FormatId,
+    { value: HTMLElement; copy: HTMLButtonElement }
+  >(
+    [...pane.querySelectorAll<HTMLTableRowElement>("[data-format-row]")].map(
+      (row) => [
+        row.dataset.formatRow as FormatId,
+        {
+          value: row.querySelector<HTMLElement>("[data-format-value]")!,
+          copy: row.querySelector<HTMLButtonElement>("[data-format-copy]")!,
+        },
+      ] as const,
+    ),
+  );
+
+  for (const { value, copy } of rows.values()) {
+    copy.addEventListener("click", () =>
+      copyWithFeedback(copy, copyText(value.textContent ?? "")),
+    );
+  }
 
   for (const f of FORMATS) fromEl.add(new Option(f.label, f.id));
   fromEl.value = "dec";
@@ -24,38 +44,10 @@ export function initNumberPanel(pane: HTMLElement) {
     input.placeholder = current().placeholder;
   }
 
-  function addRow(fmt: NumberFormat, out: string | null) {
-    const tr = document.createElement("tr");
-
-    const label = document.createElement("th");
-    label.scope = "row";
-    label.textContent = fmt.label;
-
-    const value = document.createElement("td");
-    value.className = "fmt-value";
-
-    const action = document.createElement("td");
-    if (out === null) {
-      value.textContent = "— not a whole number";
-      value.classList.add("muted");
-    } else {
-      value.textContent = out;
-      const btn = document.createElement("button");
-      btn.type = "button";
-      btn.className = "btn-ghost";
-      btn.textContent = "Copy";
-      btn.addEventListener("click", () => copyWithFeedback(btn, copyText(out)));
-      action.append(btn);
-    }
-
-    tr.append(label, value, action);
-    rows.append(tr);
-  }
-
   function update() {
-    rows.replaceChildren();
     msg.textContent = "";
     msg.classList.remove("error");
+    table.classList.add("hidden");
     if (!input.value.trim()) return;
 
     let r: Ratio;
@@ -67,7 +59,14 @@ export function initNumberPanel(pane: HTMLElement) {
       return;
     }
 
-    for (const fmt of FORMATS) addRow(fmt, fmt.format(r));
+    for (const fmt of FORMATS) {
+      const { value, copy } = rows.get(fmt.id)!;
+      const out = fmt.format(r);
+      value.textContent = out ?? "— not a whole number";
+      value.classList.toggle("muted", out === null);
+      copy.classList.toggle("hidden", out === null);
+    }
+    table.classList.remove("hidden");
   }
 
   input.addEventListener("input", update);
