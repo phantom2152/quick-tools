@@ -14,9 +14,11 @@ const mdDownload = $<HTMLButtonElement>("mdDownload");
 const mdClear = $<HTMLButtonElement>("mdClear");
 const noteAdd = $<HTMLButtonElement>("noteAdd");
 const noteList = $("noteList");
+const noteFilter = $<HTMLInputElement>("noteFilter");
 
 let html = "";
 let timer: number | undefined;
+let filterText = "";
 
 type MarkdownView = "split" | "edit" | "preview";
 type SidebarState = "open" | "closed";
@@ -50,16 +52,7 @@ function activeNote() {
 let notes: NotesData;
 try {
   const stored = localStorage.getItem("markdown-notes");
-  if (stored === null) {
-    let draft = "";
-    try {
-      draft = localStorage.getItem("markdown-draft") ?? "";
-    } catch {
-      // storage unavailable, ignore
-    }
-    const id = newId();
-    notes = { active: id, notes: [{ id, body: draft, updated: Date.now() }] };
-  } else {
+  if (stored) {
     const parsed = JSON.parse(stored) as NotesData;
     if (
       !Array.isArray(parsed.notes) ||
@@ -74,6 +67,8 @@ try {
     }
     notes = parsed;
     if (!activeNote() && notes.notes.length) notes.active = notes.notes[0].id;
+  } else {
+    throw new Error("No notes data");
   }
 } catch {
   const id = newId();
@@ -88,7 +83,23 @@ saveNotes();
 
 function renderList() {
   noteList.replaceChildren();
-  for (const note of [...notes.notes].sort((a, b) => b.updated - a.updated)) {
+  const filtered = [...notes.notes]
+    .filter((note) => {
+      if (!filterText) return true;
+      return (
+        note.body.toLowerCase().includes(filterText) ||
+        noteTitle(note).toLowerCase().includes(filterText)
+      );
+    })
+    .sort((a, b) => b.updated - a.updated);
+  if (filterText && !filtered.length) {
+    const li = document.createElement("li");
+    li.className = "note-empty";
+    li.textContent = "No matching notes";
+    noteList.append(li);
+    return;
+  }
+  for (const note of filtered) {
     const li = document.createElement("li");
     const open = document.createElement("button");
     open.type = "button";
@@ -137,6 +148,11 @@ function renderList() {
     noteList.append(li);
   }
 }
+
+noteFilter.addEventListener("input", () => {
+  filterText = noteFilter.value.trim().toLowerCase();
+  renderList();
+});
 
 function applySidebar(state: SidebarState) {
   layout.dataset.sidebar = state;
@@ -232,6 +248,8 @@ noteAdd.addEventListener("click", () => {
   notes.notes.push(note);
   notes.active = id;
   mdInput.value = "";
+  noteFilter.value = "";
+  filterText = "";
   render();
   saveNotes();
   renderList();
@@ -241,9 +259,17 @@ noteAdd.addEventListener("click", () => {
 mdCopyHtml.addEventListener("click", () => copyWithFeedback(mdCopyHtml, html));
 
 mdDownload.addEventListener("click", () => {
+  const title = noteTitle(activeNote()!);
+  const cleaned = title
+    .replace(/[\\/:"*?<>|]/g, "")
+    .replace(/[\u0000-\u001f\u007f]/g, "")
+    .replace(/\s+/g, " ")
+    .trim()
+    .slice(0, 60);
+  const filename = (!cleaned || cleaned === "Untitled" ? "document" : cleaned) + ".md";
   downloadBlob(
     new Blob([mdInput.value], { type: "text/markdown" }),
-    "document.md",
+    filename,
   );
 });
 
