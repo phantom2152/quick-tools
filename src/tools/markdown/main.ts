@@ -12,12 +12,102 @@ const mdPreview = $("mdPreview");
 const mdCopyHtml = $<HTMLButtonElement>("mdCopyHtml");
 const mdDownload = $<HTMLButtonElement>("mdDownload");
 const mdClear = $<HTMLButtonElement>("mdClear");
+const noteAdd = $<HTMLButtonElement>("noteAdd");
+const noteList = $("noteList");
 
 let html = "";
 let timer: number | undefined;
 
 type MarkdownView = "split" | "edit" | "preview";
 type SidebarState = "open" | "closed";
+type Note = { id: string; body: string; updated: number };
+type NotesData = { active: string; notes: Note[] };
+
+function newId() {
+  return Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+}
+
+function saveNotes() {
+  try {
+    localStorage.setItem("markdown-notes", JSON.stringify(notes));
+  } catch {
+    // storage unavailable, ignore
+  }
+}
+
+function noteTitle(note: Note) {
+  for (const line of note.body.split(/\r?\n/)) {
+    const title = line.trim().replace(/^#+\s*/, "").trim();
+    if (title) return title.length > 40 ? title.slice(0, 40) : title;
+  }
+  return "Untitled";
+}
+
+function activeNote() {
+  return notes.notes.find((note) => note.id === notes.active);
+}
+
+let notes: NotesData;
+try {
+  const stored = localStorage.getItem("markdown-notes");
+  if (stored === null) {
+    let draft = "";
+    try {
+      draft = localStorage.getItem("markdown-draft") ?? "";
+    } catch {
+      // storage unavailable, ignore
+    }
+    const id = newId();
+    notes = { active: id, notes: [{ id, body: draft, updated: Date.now() }] };
+  } else {
+    const parsed = JSON.parse(stored) as NotesData;
+    if (
+      !Array.isArray(parsed.notes) ||
+      !parsed.notes.every(
+        (note) =>
+          typeof note.id === "string" &&
+          typeof note.body === "string" &&
+          typeof note.updated === "number",
+      )
+    ) {
+      throw new Error("Invalid notes data");
+    }
+    notes = parsed;
+    if (!activeNote() && notes.notes.length) notes.active = notes.notes[0].id;
+  }
+} catch {
+  const id = newId();
+  notes = { active: id, notes: [{ id, body: "", updated: Date.now() }] };
+}
+
+if (!notes.notes.length) {
+  const id = newId();
+  notes = { active: id, notes: [{ id, body: "", updated: Date.now() }] };
+}
+saveNotes();
+
+function renderList() {
+  noteList.replaceChildren();
+  for (const note of [...notes.notes].sort((a, b) => b.updated - a.updated)) {
+    const li = document.createElement("li");
+    const button = document.createElement("button");
+    button.type = "button";
+    button.textContent = noteTitle(note);
+    button.classList.toggle("active", note.id === notes.active);
+    button.addEventListener("click", () => {
+      if (timer !== undefined) clearTimeout(timer);
+      const active = activeNote();
+      if (active) active.body = mdInput.value;
+      notes.active = note.id;
+      mdInput.value = note.body;
+      render();
+      saveNotes();
+      renderList();
+    });
+    li.append(button);
+    noteList.append(li);
+  }
+}
 
 function applySidebar(state: SidebarState) {
   layout.dataset.sidebar = state;
@@ -79,32 +169,44 @@ viewToggle.addEventListener("click", (event) => {
   }
 });
 
-function saveDraft() {
-  try {
-    localStorage.setItem("markdown-draft", mdInput.value);
-  } catch {
-    // storage unavailable, ignore
-  }
-}
-
 function render() {
   html = renderMarkdown(mdInput.value);
   mdPreview.innerHTML = html;
 }
 
-try {
-  mdInput.value = localStorage.getItem("markdown-draft") ?? "";
-} catch {
-  mdInput.value = "";
-}
+mdInput.value = activeNote()?.body ?? "";
 render();
+renderList();
 
 mdInput.addEventListener("input", () => {
   if (timer !== undefined) clearTimeout(timer);
   timer = window.setTimeout(() => {
     render();
-    saveDraft();
+    const active = activeNote();
+    if (active) {
+      active.body = mdInput.value;
+      active.updated = Date.now();
+      saveNotes();
+      renderList();
+    }
   }, 120);
+});
+
+noteAdd.addEventListener("click", () => {
+  const active = activeNote();
+  if (active?.body === "") {
+    mdInput.focus();
+    return;
+  }
+  const id = newId();
+  const note = { id, body: "", updated: Date.now() };
+  notes.notes.push(note);
+  notes.active = id;
+  mdInput.value = "";
+  render();
+  saveNotes();
+  renderList();
+  mdInput.focus();
 });
 
 mdCopyHtml.addEventListener("click", () => copyWithFeedback(mdCopyHtml, html));
@@ -119,7 +221,13 @@ mdDownload.addEventListener("click", () => {
 mdClear.addEventListener("click", () => {
   if (mdInput.value === "" || confirm("Clear the editor?")) {
     mdInput.value = "";
+    const active = activeNote();
+    if (active) {
+      active.body = "";
+      active.updated = Date.now();
+    }
     render();
-    saveDraft();
+    saveNotes();
+    renderList();
   }
 });

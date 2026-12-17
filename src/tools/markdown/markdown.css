@@ -2,7 +2,11 @@
 #notesSidebar { width: 240px; flex: none; display: flex; flex-direction: column; overflow: auto; background: var(--surface); border-right: 1px solid var(--border); }
 .md-layout[data-sidebar="closed"] #notesSidebar { display: none; }
 .sidebar-head { display: flex; align-items: center; justify-content: space-between; padding: 0.6rem 0.75rem; border-bottom: 1px solid var(--border); }
-.sidebar-empty { margin: 0; padding: 0.75rem; color: var(--muted); font-size: 0.9rem; }
+.sidebar-head button { padding: 0.3rem 0.7rem; }
+#noteList { list-style: none; margin: 0; padding: 0; }
+#noteList button { display: block; width: 100%; text-align: left; background: transparent; border: 0; border-radius: 0; color: inherit; font-weight: normal; padding: 0.55rem 0.75rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#noteList button:hover { background: var(--surface-2); }
+#noteList button.active { background: var(--surface-2); box-shadow: inset 3px 0 var(--accent); }
 
 .workspace {
   flex: 1;
