@@ -90,11 +90,12 @@ function renderList() {
   noteList.replaceChildren();
   for (const note of [...notes.notes].sort((a, b) => b.updated - a.updated)) {
     const li = document.createElement("li");
-    const button = document.createElement("button");
-    button.type = "button";
-    button.textContent = noteTitle(note);
-    button.classList.toggle("active", note.id === notes.active);
-    button.addEventListener("click", () => {
+    const open = document.createElement("button");
+    open.type = "button";
+    open.className = "note-open";
+    open.textContent = noteTitle(note);
+    open.classList.toggle("active", note.id === notes.active);
+    open.addEventListener("click", () => {
       if (timer !== undefined) clearTimeout(timer);
       const active = activeNote();
       if (active) active.body = mdInput.value;
@@ -104,7 +105,35 @@ function renderList() {
       saveNotes();
       renderList();
     });
-    li.append(button);
+    const del = document.createElement("button");
+    del.type = "button";
+    del.className = "note-del";
+    del.textContent = "×";
+    del.setAttribute("aria-label", `Delete note: ${noteTitle(note)}`);
+    del.title = "Delete note";
+    del.addEventListener("click", () => {
+      if (note.body !== "" && !confirm("Delete this note?")) return;
+      if (timer !== undefined) {
+        clearTimeout(timer);
+        timer = undefined;
+      }
+      const deletedActive = note.id === notes.active;
+      notes.notes = notes.notes.filter((candidate) => candidate.id !== note.id);
+      if (!notes.notes.length) {
+        const id = newId();
+        notes.notes = [{ id, body: "", updated: Date.now() }];
+        notes.active = id;
+      } else if (deletedActive) {
+        notes.active = [...notes.notes].sort((a, b) => b.updated - a.updated)[0].id;
+      }
+      if (deletedActive) {
+        mdInput.value = activeNote()?.body ?? "";
+        render();
+      }
+      saveNotes();
+      renderList();
+    });
+    li.append(open, del);
     noteList.append(li);
   }
 }

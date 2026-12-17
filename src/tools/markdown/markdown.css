@@ -4,9 +4,14 @@
 .sidebar-head { display: flex; align-items: center; justify-content: space-between; padding: 0.6rem 0.75rem; border-bottom: 1px solid var(--border); }
 .sidebar-head button { padding: 0.3rem 0.7rem; }
 #noteList { list-style: none; margin: 0; padding: 0; }
-#noteList button { display: block; width: 100%; text-align: left; background: transparent; border: 0; border-radius: 0; color: inherit; font-weight: normal; padding: 0.55rem 0.75rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-#noteList button:hover { background: var(--surface-2); }
-#noteList button.active { background: var(--surface-2); box-shadow: inset 3px 0 var(--accent); }
+#noteList li { display: flex; align-items: stretch; }
+#noteList .note-open { flex: 1; min-width: 0; display: block; width: 100%; text-align: left; background: transparent; border: 0; border-radius: 0; color: inherit; font-weight: normal; padding: 0.55rem 0.75rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#noteList .note-open:hover { background: var(--surface-2); }
+#noteList .note-open.active { background: var(--surface-2); box-shadow: inset 3px 0 var(--accent); }
+#noteList .note-del { flex: none; width: 2rem; padding: 0; background: transparent; border: 0; border-radius: 0; color: var(--muted); font-weight: normal; font-size: 1.1rem; opacity: 0; }
+#noteList li:hover .note-del, #noteList li:focus-within .note-del, #noteList .note-open.active + .note-del { opacity: 1; }
+#noteList .note-del:hover { color: var(--danger); background: var(--surface-2); }
+@media (hover: none) { #noteList .note-del { opacity: 1; } }
 
 .workspace {
   flex: 1;
