@@ -1,11 +1,10 @@
 import { $ } from "../../lib/dom";
 import { copyWithFeedback } from "../../lib/dom";
 import { downloadBlob } from "../../lib/download";
-import { initTabs } from "../../lib/tabs";
 import { renderMarkdown } from "./render";
 
-initTabs(["edit", "preview"]);
-
+const workspace = document.querySelector<HTMLElement>("main.workspace")!;
+const viewToggle = $("viewToggle");
 const mdInput = $<HTMLTextAreaElement>("mdInput");
 const mdPreview = $("mdPreview");
 const mdCopyHtml = $<HTMLButtonElement>("mdCopyHtml");
@@ -14,6 +13,38 @@ const mdClear = $<HTMLButtonElement>("mdClear");
 
 let html = "";
 let timer: number | undefined;
+
+type MarkdownView = "split" | "edit" | "preview";
+
+function applyView(view: MarkdownView) {
+  workspace.dataset.view = view;
+  viewToggle.querySelectorAll<HTMLButtonElement>("[data-view]").forEach((button) => {
+    button.classList.toggle("active", button.dataset.view === view);
+  });
+}
+
+let view: MarkdownView = "split";
+try {
+  const saved = localStorage.getItem("markdown-view");
+  if (saved === "split" || saved === "edit" || saved === "preview") view = saved;
+} catch {
+  // storage unavailable, ignore
+}
+applyView(view);
+
+viewToggle.addEventListener("click", (event) => {
+  const button = (event.target as HTMLElement).closest<HTMLButtonElement>(
+    "[data-view]",
+  );
+  if (!button) return;
+  const next = button.dataset.view as MarkdownView;
+  applyView(next);
+  try {
+    localStorage.setItem("markdown-view", next);
+  } catch {
+    // storage unavailable, ignore
+  }
+});
 
 function saveDraft() {
   try {

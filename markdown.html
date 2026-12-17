@@ -14,9 +14,10 @@
     <header class="bar">
       <a href="/" class="back" title="Back to Home">←</a>
       <strong class="title">Markdown Preview</strong>
-      <div class="tabs">
-        <button class="btn-ghost active" data-tab="edit">Edit</button>
-        <button class="btn-ghost" data-tab="preview">Preview</button>
+      <div class="tabs" id="viewToggle">
+        <button class="btn-ghost active" data-view="split">Split</button>
+        <button class="btn-ghost" data-view="edit">Editor</button>
+        <button class="btn-ghost" data-view="preview">Preview</button>
       </div>
       <span class="spacer"></span>
       <button id="mdCopyHtml" class="btn-ghost">Copy HTML</button>
@@ -24,8 +25,8 @@
       <button id="mdClear" class="btn-danger">Clear</button>
     </header>
 
-    <main class="workspace">
-      <section class="pane active" id="pane-edit">
+    <main class="workspace" data-view="split">
+      <section class="pane" id="pane-edit">
         <textarea id="mdInput" spellcheck="false" placeholder="# Write markdown here"></textarea>
       </section>
       <section class="pane" id="pane-preview">
