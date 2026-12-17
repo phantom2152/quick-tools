@@ -3,8 +3,10 @@ import { copyWithFeedback } from "../../lib/dom";
 import { downloadBlob } from "../../lib/download";
 import { renderMarkdown } from "./render";
 
-const workspace = document.querySelector<HTMLElement>("main.workspace")!;
+const workspace = document.querySelector<HTMLElement>(".workspace")!;
 const viewToggle = $("viewToggle");
+const layout = document.querySelector<HTMLElement>(".md-layout")!;
+const sidebarToggle = $<HTMLButtonElement>("sidebarToggle");
 const mdInput = $<HTMLTextAreaElement>("mdInput");
 const mdPreview = $("mdPreview");
 const mdCopyHtml = $<HTMLButtonElement>("mdCopyHtml");
@@ -15,6 +17,37 @@ let html = "";
 let timer: number | undefined;
 
 type MarkdownView = "split" | "edit" | "preview";
+type SidebarState = "open" | "closed";
+
+function applySidebar(state: SidebarState) {
+  layout.dataset.sidebar = state;
+  sidebarToggle.setAttribute("aria-expanded", String(state === "open"));
+}
+
+let sidebar: SidebarState;
+try {
+  const saved = localStorage.getItem("markdown-sidebar");
+  sidebar =
+    saved === "open" || saved === "closed"
+      ? saved
+      : window.matchMedia("(max-width: 899px)").matches
+        ? "closed"
+        : "open";
+} catch {
+  sidebar = window.matchMedia("(max-width: 899px)").matches ? "closed" : "open";
+}
+applySidebar(sidebar);
+
+sidebarToggle.addEventListener("click", () => {
+  const next: SidebarState =
+    layout.dataset.sidebar === "open" ? "closed" : "open";
+  applySidebar(next);
+  try {
+    localStorage.setItem("markdown-sidebar", next);
+  } catch {
+    // storage unavailable, ignore
+  }
+});
 
 function applyView(view: MarkdownView) {
   workspace.dataset.view = view;

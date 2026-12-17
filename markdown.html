@@ -13,6 +13,7 @@
   <body class="app">
     <header class="bar">
       <a href="/" class="back" title="Back to Home">←</a>
+      <button id="sidebarToggle" class="btn-ghost" aria-label="Toggle sidebar" aria-expanded="true">☰</button>
       <strong class="title">Markdown Preview</strong>
       <div class="tabs" id="viewToggle">
         <button class="btn-ghost active" data-view="split">Split</button>
@@ -25,13 +26,22 @@
       <button id="mdClear" class="btn-danger">Clear</button>
     </header>
 
-    <main class="workspace" data-view="split">
-      <section class="pane" id="pane-edit">
-        <textarea id="mdInput" spellcheck="false" placeholder="# Write markdown here"></textarea>
-      </section>
-      <section class="pane" id="pane-preview">
-        <article id="mdPreview" class="md-preview"></article>
-      </section>
+    <main class="md-layout" data-sidebar="open">
+      <aside id="notesSidebar">
+        <div class="sidebar-head">
+          <strong>Notes</strong>
+          <button id="noteAdd">+ New</button>
+        </div>
+        <p class="sidebar-empty">No notes yet</p>
+      </aside>
+      <div class="workspace" data-view="split">
+        <section class="pane" id="pane-edit">
+          <textarea id="mdInput" spellcheck="false" placeholder="# Write markdown here"></textarea>
+        </section>
+        <section class="pane" id="pane-preview">
+          <article id="mdPreview" class="md-preview"></article>
+        </section>
+      </div>
     </main>
     <script type="module" src="/src/tools/markdown/main.ts"></script>
   </body>
